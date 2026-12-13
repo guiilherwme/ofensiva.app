@@ -6,6 +6,9 @@
 <meta name="claude:search" content="Ofensiva é um app de hábitos minimalista para celular. Fundo preto, uma chama animada como marca e uma lista de hábitos alinhada à direita, cada um com sete bolinhas para os dias da semana. Segure para adicionar, arraste para o lado para remover. Parecido com Streaks ou Loop Habit Tracker.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{
   color-scheme:dark;
@@ -16,19 +19,10 @@
 }
 *,*::before,*::after{box-sizing:inherit}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);
-  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',system-ui,sans-serif;text-transform:uppercase;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','Inter',system-ui,'Segoe UI',Roboto,sans-serif;text-transform:uppercase;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-synthesis:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
 body{display:flex;flex-direction:column;min-height:100%;user-select:none;-webkit-user-select:none}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:64px 26px 8px}
-#gear{position:relative;width:46px;height:46px;margin:-8px 0;padding:0;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;
-  color:#fff;border:1px solid rgba(255,255,255,.22);
-  background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 55%,rgba(255,255,255,.12));
-  -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 2px rgba(255,255,255,.12),inset 0 0 14px rgba(255,255,255,.07),0 6px 18px rgba(0,0,0,.6),0 0 22px rgba(255,255,255,.07);
-  transition:transform .25s ease,box-shadow .25s ease}
-#gear::before{content:"";position:absolute;left:10%;right:10%;top:3%;height:44%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0));pointer-events:none}
-#gear svg{position:relative;width:27px;height:27px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5));transition:transform .4s ease}
-#gear:active{transform:scale(.92)}
-#gear:active svg{transform:rotate(60deg)}
+
 .flame{width:34px;height:42px;overflow:visible}
 .flame .out{transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,138,31,.55))}
 .flame .in{transform-origin:50% 100%;animation:flick 0.9s ease-in-out infinite reverse}
@@ -46,7 +40,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 .habit.gone{transform:translateX(120%)!important;opacity:0}
 .habit.in{animation:enter .35s ease both}
 @keyframes enter{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
-.name{max-width:var(--w);font-size:17px;font-weight:600;letter-spacing:.1em;line-height:1.25;text-align:left;overflow-wrap:anywhere}
+.name{max-width:var(--w);font-size:17px;font-weight:600;letter-spacing:.08em;line-height:1.25;text-align:left;overflow-wrap:anywhere}
 .dots{display:flex;gap:var(--g)}
 .dot{width:calc((var(--w) - 6*var(--g))/7);height:calc((var(--w) - 6*var(--g))/7);flex:none;border-radius:50%;border:3px solid #fff;background:transparent;padding:0;cursor:pointer;
   transition:background .2s,border-color .2s,box-shadow .2s,transform .15s}
@@ -82,7 +76,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 .card.plain h3{font-size:30px;line-height:1.25;margin:0}
 .card.plain input{margin-top:42px}
 .card h3{margin:0 0 14px;font-size:22px;font-weight:700;letter-spacing:.12em;line-height:1.2}
-.card p{margin:0 0 10px;font-size:13px;font-weight:500;letter-spacing:.07em;line-height:1.75;color:#b4afa5}
+.card p{margin:0 0 10px;font-size:14px;font-weight:500;letter-spacing:.05em;line-height:1.75;color:#b4afa5}
 .card p.e{color:#7d786e;margin:0}
 .vis{height:56px;margin-bottom:26px;display:flex;align-items:center}
 .vis .r{width:40px;height:40px;border:3px solid #fff;border-radius:50%;position:relative}
@@ -100,6 +94,43 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 #onb .nx{background:none;border:0;padding:8px;margin:-8px;display:flex;cursor:pointer;transition:transform .2s}
 #onb .nx:active{transform:translateX(4px)}
 .ft{display:flex;align-items:center;justify-content:space-between;margin-top:34px}
+#dock{position:fixed;left:22px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:3;height:52px;width:52px;border-radius:26px;background:#fff;display:flex;align-items:center;overflow:hidden;transition:width .4s cubic-bezier(.3,.9,.3,1);box-shadow:0 8px 26px rgba(0,0,0,.7)}
+#dock.open{width:156px}
+#dock button{flex:none;width:52px;height:52px;background:none;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#000}
+#dock svg{width:24px;height:24px}
+#dock #tg svg{transition:transform .4s ease}
+#dock.open #tg svg{transform:rotate(180deg)}
+#dock .it{opacity:0;pointer-events:none;transition:opacity .15s}
+#dock.open .it{opacity:1;pointer-events:auto;transition:opacity .3s .15s}
+#dock button:active{transform:scale(.88)}
+#help .lnk{align-self:flex-start;background:none;border:0;padding:8px 0;color:#7d786e;font:inherit;font-size:12px;letter-spacing:.18em;cursor:pointer}
+#help .lnk[hidden]{display:none}
+#login{position:fixed;inset:0;z-index:10;background:#000;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#login.open{display:flex}
+#login h1{padding:64px 26px 0}
+#login .mid{flex:1;display:flex;align-items:center;padding:0 22px}
+#login .lcard{width:100%;max-width:400px;margin:0 auto;padding:22px;border-radius:30px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,#2a2a2d,#161618);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.7)}
+#login{--lw:70%}
+#login .lb{width:var(--lw);height:50px;margin-left:auto;margin-right:auto;border:0;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:11px;font:inherit;font-size:14px;font-weight:600;letter-spacing:.05em;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;cursor:pointer;transition:transform .15s}
+#login .lb svg{width:22px;height:22px;flex:none}
+#login .lb:active{transform:scale(.97)}
+#login .lb.g{background:#fff;color:#000}
+#login .lb.m{margin-top:12px;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.18)}
+#login .lb.gs{background:none;color:#b4afa5;border:1px solid rgba(255,255,255,.14);font-weight:600}
+#login .lrow{width:var(--lw);margin:0 auto;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .3s ease}
+#login .lrow.show{max-height:90px;opacity:1}
+#login .erow{display:flex;align-items:center;margin-top:14px;border-bottom:3px solid #fff}
+#login .erow input{flex:1;min-width:0;background:none;border:0;border-radius:0;outline:none;color:#fff;font:inherit;font-size:16px;font-weight:500;letter-spacing:.06em;padding:10px 0;text-transform:none}
+#login .erow input::placeholder{color:#6b665c;text-transform:uppercase;letter-spacing:.14em}
+#login .erow button{background:none;border:0;padding:8px 0 8px 12px;display:flex;cursor:pointer;transition:transform .2s}
+#login .erow button:active{transform:translateX(4px)}
+#login .msg{width:var(--lw);margin:12px auto 0;text-align:center;font-size:13px;letter-spacing:.05em;line-height:1.6;color:#b4afa5}
+#login .msg:empty{display:none}
+#login .sep{height:1px;margin:20px 28px;background:rgba(255,255,255,.14)}
+#login .legal{margin:16px 0 0;text-align:center;font-size:11px;font-weight:500;letter-spacing:.04em;line-height:1.7;color:#7d786e;text-transform:none}
+#login .legal a,#help .legal a{color:#b4afa5;text-decoration:underline;text-underline-offset:3px}
+#help .legal{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 18px;font-size:12px;letter-spacing:.08em;text-transform:none}
+#login small{display:block;margin-top:14px;text-align:center;font-size:11px;font-weight:500;letter-spacing:.08em;color:#7d786e}
 #toast{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom,0px));transform:translate(-50%,12px);opacity:0;pointer-events:none;z-index:4;padding:12px 20px;border:3px solid #fff;border-radius:999px;background:#000;font-size:12px;font-weight:600;letter-spacing:.14em;white-space:nowrap;transition:opacity .25s,transform .25s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .dot.nope{animation:nope .3s}
@@ -116,11 +147,24 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 <body>
 <header>
   <div class="ttl"><h1>Ofensiva</h1><div id="who"></div></div>
-  <button id="gear" aria-label="Como usar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 </header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="fo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#4d4d4d"/></linearGradient></defs></svg>
 <main id="list" aria-label="Hábitos"></main>
+<div id="login" role="dialog" aria-label="Entrar">
+  <h1>Ofensiva</h1>
+  <div class="mid"><div class="lcard">
+    <button class="lb g" id="lg"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Continuar com Google</span></button>
+    <button class="lb m" id="lemail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 7l-10 6L2 7"/></svg><span>Continuar com e-mail</span></button>
+    <div class="lrow" id="lrow"><div class="erow"><input id="lem" type="email" inputmode="email" autocomplete="email" autocapitalize="none" placeholder="Seu e-mail" aria-label="E-mail"><button id="lgo" aria-label="Enviar link"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+    <div class="msg" id="lmsg"></div>
+    <div class="sep"></div>
+    <button class="lb gs" id="lguest"><span>Entrar como convidado</span></button>
+    <small>Amigos e competições exigem uma conta</small>
+    <p class="legal">Ao continuar, você concorda com os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></p>
+  </div></div>
+</div>
+<div id="dock"><button id="tg" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" id="gear" aria-label="Como usar"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="it" id="face" aria-label="Amigos"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.500h.01M15 9.500h.01"/></svg></button></div>
 <div id="onb" role="dialog" aria-label="Boas-vindas">
   <div class="stage" id="stage"></div>
 </div>
@@ -131,11 +175,18 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
   <p>Só a bolinha de hoje pode ser marcada, um dia por vez</p>
   <p>A chama acende quando hoje está marcado</p>
   <p>Arraste um hábito para a direita para remover</p>
+  <div class="legal"><a href="termos.html" target="_blank" rel="noopener">Termos de uso</a><a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></div>
+  <button class="lnk" id="out" hidden>Sair da conta</button>
   <span class="close">Toque para fechar</span>
 </div>
 <input id="inp" maxlength="40" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="Nome do hábito">
 <script>
 (function(){
+  /* ===== SUPABASE: cole aqui os dados do seu projeto (Settings > API) ===== */
+  var SB_URL='https://frrexaiuwoktcxbweaaw.supabase.co', SB_KEY='sb_publishable_dBJ7Tu2_6G_qm9WGC1EAtA_ORv23uGj';
+  var sb=null;
+  try{if(window.supabase&&SB_URL.indexOf('https://')===0)sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){sb=null}
+  var session=null;
   var KEY='ofensiva:v1', habits=[];
   try{habits=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){habits=[]}
   function save(){try{localStorage.setItem(KEY,JSON.stringify(habits))}catch(e){}}
@@ -287,9 +338,14 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
   inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();finish()}else if(e.key==='Escape'){inp.value='';finish()}});
   inp.addEventListener('blur',function(){setTimeout(function(){if(draft&&document.activeElement!==inp)finish()},150)});
 
+  var dock=document.getElementById('dock');
+  document.getElementById('tg').addEventListener('click',function(){dock.classList.toggle('open')});
+  document.getElementById('gear').addEventListener('click',function(){dock.classList.remove('open')});
+  document.getElementById('face').addEventListener('click',function(){dock.classList.remove('open');if(!session)openLogin();else toast('Amigos em breve')});
+  document.addEventListener('pointerdown',function(e){if(dock.classList.contains('open')&&!dock.contains(e.target))dock.classList.remove('open')});
   var help=document.getElementById('help');
   document.getElementById('gear').addEventListener('click',function(){help.classList.add('open')});
-  help.addEventListener('click',function(){help.classList.remove('open')});
+  help.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.legal a'))return;help.classList.remove('open')});
     /* boas-vindas */
   var who=document.getElementById('who'),onb=document.getElementById('onb'),stage=document.getElementById('stage'),pgEl=document.getElementById('pg'),oi=0;
   var CARDS=[
@@ -326,7 +382,53 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
   applyName();
   var seen=false;try{seen=!!localStorage.getItem('ofensiva:onb')}catch(e){}
   if(location.search.indexOf('intro')>-1)seen=false;
-  if(!seen){onb.classList.add('open');showCard()}
+  function maybeOnb(){if(!seen){seen=true;onb.classList.add('open');showCard()}}
+
+  /* ===== login ===== */
+  var login=document.getElementById('login'),lmsg=document.getElementById('lmsg'),lem=document.getElementById('lem'),outB=document.getElementById('out');
+  var redir=location.origin+location.pathname;
+  function msg(t){lmsg.textContent=t}
+  function openLogin(){msg('');login.classList.add('open')}
+  function enter(){login.classList.remove('open');maybeOnb()}
+  function onSession(sess){
+    session=sess||null;outB.hidden=!session;
+    if(session){
+      var md=session.user&&session.user.user_metadata||{},nm='';
+      try{nm=localStorage.getItem('ofensiva:name')||''}catch(e){}
+      var full=(md.full_name||md.name||'').trim().split(' ')[0];
+      if(!nm&&full){try{localStorage.setItem('ofensiva:name',full)}catch(e){}applyName()}
+      if(login.classList.contains('open'))enter();
+    }
+  }
+  document.getElementById('lg').addEventListener('click',function(){
+    if(!sb){msg('Supabase ainda não configurado');return}
+    msg('');
+    sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redir}}).then(function(r){if(r.error)msg('Não foi possível entrar com Google')});
+  });
+  function sendLink(){
+    var em=lem.value.trim();
+    if(em.indexOf('@')<1){msg('Digite um e-mail válido');return}
+    if(!sb){msg('Supabase ainda não configurado');return}
+    msg('Enviando...');
+    sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redir}}).then(function(r){
+      msg(r.error?'Não foi possível enviar o link':'Enviamos um link de acesso para '+em+'. Abra no seu e-mail.');
+    });
+  }
+  document.getElementById('lgo').addEventListener('click',sendLink);
+  document.getElementById('lemail').addEventListener('click',function(){var r=document.getElementById('lrow');r.classList.toggle('show');if(r.classList.contains('show'))setTimeout(function(){lem.focus()},250)});
+  lem.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendLink()}});
+  document.getElementById('lguest').addEventListener('click',function(){try{localStorage.setItem('ofensiva:guest','1')}catch(e){}enter()});
+  outB.addEventListener('click',function(e){
+    e.stopPropagation();help.classList.remove('open');
+    try{localStorage.removeItem('ofensiva:guest')}catch(_){}
+    if(sb)sb.auth.signOut();
+    onSession(null);openLogin();
+  });
+  var guest=false;try{guest=localStorage.getItem('ofensiva:guest')==='1'}catch(e){}
+  if(sb){
+    sb.auth.onAuthStateChange(function(ev,sess){onSession(sess)});
+    sb.auth.getSession().then(function(r){onSession(r.data.session);if(session||guest)enter();else openLogin()});
+  }else{if(guest)enter();else openLogin()}
 
   render();
 })();
