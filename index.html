@@ -325,6 +325,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
   }
   applyName();
   var seen=false;try{seen=!!localStorage.getItem('ofensiva:onb')}catch(e){}
+  if(location.search.indexOf('intro')>-1)seen=false;
   if(!seen){onb.classList.add('open');showCard()}
 
   render();
