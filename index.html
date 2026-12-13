@@ -411,7 +411,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
     if(!sb){msg('Supabase ainda não configurado');return}
     msg('Enviando...');
     sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:redir}}).then(function(r){
-      msg(r.error?'Não foi possível enviar o link':'Enviamos um link de acesso para '+em+'. Abra no seu e-mail.');
+      msg(r.error?'Não foi possível enviar o link ('+(r.error.message||r.error.code||r.error.status)+')':'Enviamos um link de acesso para '+em+'. Abra no seu e-mail.');
     });
   }
   document.getElementById('lgo').addEventListener('click',sendLink);
