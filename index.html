@@ -74,11 +74,13 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 #who:empty{display:none}
 #onb{position:fixed;inset:0;z-index:9;background:#000;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #onb.open{display:flex}
-#onb .skip{align-self:flex-end;margin:22px 26px 0;background:none;border:0;padding:8px;color:#5c5850;font:inherit;font-size:11px;font-weight:500;letter-spacing:.22em;cursor:pointer;transition:opacity .3s}
-#onb .skip.hide{opacity:0;pointer-events:none}
 #onb .stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px}
-.card{animation:cin .45s cubic-bezier(.2,.8,.2,1) both;padding:32px 28px 34px;border-radius:30px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,#2a2a2d,#161618);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.7)}
+.card{position:relative;animation:cin .45s cubic-bezier(.2,.8,.2,1) both;padding:32px 28px 34px;border-radius:30px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,#2a2a2d,#161618);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.7)}
 @keyframes cin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.card .skip{position:absolute;top:18px;right:20px;background:none;border:0;padding:8px;color:#6b665c;font:inherit;font-size:11px;font-weight:500;letter-spacing:.22em;cursor:pointer}
+.card.plain{background:none;border:0;box-shadow:none;padding:0 6px}
+.card.plain h3{font-size:30px;line-height:1.25;margin:0}
+.card.plain input{margin-top:42px}
 .card h3{margin:0 0 14px;font-size:22px;font-weight:700;letter-spacing:.12em;line-height:1.2}
 .card p{margin:0 0 10px;font-size:13px;font-weight:500;letter-spacing:.07em;line-height:1.75;color:#b4afa5}
 .card p.e{color:#7d786e;margin:0}
@@ -120,7 +122,6 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 <linearGradient id="fo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#4d4d4d"/></linearGradient></defs></svg>
 <main id="list" aria-label="Hábitos"></main>
 <div id="onb" role="dialog" aria-label="Boas-vindas">
-  <button class="skip" id="skip">Pular</button>
   <div class="stage" id="stage"></div>
 </div>
 <div id="toast"></div>
@@ -290,7 +291,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
   document.getElementById('gear').addEventListener('click',function(){help.classList.add('open')});
   help.addEventListener('click',function(){help.classList.remove('open')});
     /* boas-vindas */
-  var who=document.getElementById('who'),onb=document.getElementById('onb'),stage=document.getElementById('stage'),pgEl=document.getElementById('pg'),skipB=document.getElementById('skip'),oi=0;
+  var who=document.getElementById('who'),onb=document.getElementById('onb'),stage=document.getElementById('stage'),pgEl=document.getElementById('pg'),oi=0;
   var CARDS=[
     {v:'<div class="vis v-pulse"><div class="r"></div></div>',t:'Segure',d:'Segure a tela vazia por meio segundo para criar um hábito.'},
     {v:'<div class="vis v-fill"><div class="r"></div></div>',t:'Marque',d:'Toque na bolinha do dia de hoje.'},
@@ -303,13 +304,13 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
   function nextCard(){if(oi<CARDS.length-1){oi++;showCard()}else endOnb(true)}
   function showCard(){
     var c=CARDS[oi];
-    stage.innerHTML='<div class="card">'+c.v+'<h3></h3>'+(c.d?'<p></p>':'')+(c.e?'<p class="e"></p>':'')+(c.name?'<input id="nm" maxlength="20" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="Seu nome">':'')+'<div class="ft"><div class="pg" id="pg"></div><button class="nx" id="nx" aria-label="Avançar">'+ARROW+'</button></div></div>';
+    stage.innerHTML='<div class="card'+(c.name?' plain':'')+'">'+(c.name?'':'<button class="skip" id="skip">Pular</button>')+c.v+'<h3></h3>'+(c.d?'<p></p>':'')+(c.e?'<p class="e"></p>':'')+(c.name?'<input id="nm" maxlength="20" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="Seu nome">':'')+'<div class="ft"><div class="pg" id="pg"></div><button class="nx" id="nx" aria-label="Avançar">'+ARROW+'</button></div></div>';
     pgEl=document.getElementById('pg');document.getElementById('nx').onclick=nextCard;
     stage.querySelector('h3').textContent=c.t;
     if(c.d)stage.querySelector('p').textContent=c.d;
     if(c.e)stage.querySelector('p.e').textContent=c.e;
     pgEl.innerHTML=CARDS.map(function(_,i){return '<i'+(i===oi?' class="on"':'')+'></i>'}).join('');
-    skipB.classList.toggle('hide',oi===CARDS.length-1);
+    var sk=document.getElementById('skip');if(sk)sk.onclick=function(){oi=CARDS.length-1;showCard()};
     if(c.name){
       var nm=document.getElementById('nm');
       nm.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();endOnb(true)}});
@@ -322,7 +323,6 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
     var a=document.activeElement;if(a&&a.blur)a.blur();
     onb.classList.remove('open');applyName();
   }
-  skipB.addEventListener('click',function(){endOnb(false)});
   applyName();
   var seen=false;try{seen=!!localStorage.getItem('ofensiva:onb')}catch(e){}
   if(!seen){onb.classList.add('open');showCard()}
