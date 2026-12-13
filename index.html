@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ofensiva</title>
+<meta name="claude:search" content="Ofensiva é um app de hábitos minimalista para celular. Fundo preto, uma chama animada como marca e uma lista de hábitos alinhada à direita, cada um com sete bolinhas para os dias da semana. Segure para adicionar, arraste para o lado para remover. Parecido com Streaks ou Loop Habit Tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#000;--fg:#f2ece0;--dim:#6f6a60;--line:#2a2824;--fire:#ff8a1f;--fire2:#ffd45c;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',system-ui,sans-serif;text-transform:uppercase;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{display:flex;flex-direction:column;min-height:100%;user-select:none;-webkit-user-select:none}
+header{display:flex;align-items:flex-end;gap:10px;padding:28px 26px 8px}
+.flame{width:34px;height:42px;overflow:visible}
+.flame .out{transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite;filter:drop-shadow(0 0 8px rgba(255,138,31,.55))}
+.flame .in{transform-origin:50% 100%;animation:flick 0.9s ease-in-out infinite reverse}
+@keyframes flick{
+  0%,100%{transform:scale(1,1) skewX(0)}
+  25%{transform:scale(.96,1.07) skewX(-3deg)}
+  55%{transform:scale(1.03,.94) skewX(2deg)}
+  80%{transform:scale(.98,1.05) skewX(-1.5deg)}
+}
+h1{margin:0;font-weight:700;font-size:24px;letter-spacing:.14em;line-height:1}
+#list{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:56px 26px 90px;touch-action:pan-y;overflow-x:hidden}
+.habit{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:18px 0;
+  touch-action:pan-y;transition:transform .25s ease,opacity .25s ease}
+.habit.drag{transition:none}
+.habit.gone{transform:translateX(120%)!important;opacity:0}
+.habit.in{animation:enter .35s ease both}
+@keyframes enter{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.name{font-size:17px;font-weight:600;letter-spacing:.1em;line-height:1.25;text-align:left;overflow-wrap:anywhere}
+.dots{display:flex;gap:12px}
+.dot{width:30px;height:30px;border-radius:50%;border:3px solid #fff;background:transparent;padding:0;cursor:pointer;
+  transition:background .2s,border-color .2s,box-shadow .2s,transform .15s}
+.dot:active{transform:scale(.88)}
+.dot.on{background:#fff;border-color:#fff}
+.hint{margin:auto 0;align-self:center;text-align:center;color:var(--dim);font-size:14px;letter-spacing:.1em;line-height:1.8;pointer-events:none}
+#foot{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;color:#4a4740;font-size:11px;letter-spacing:.1em;pointer-events:none}
+.habit.draft .dots{pointer-events:none}
+.habit.draft .name{min-height:24px}
+.ch{display:inline-block;white-space:pre;animation:ch .38s cubic-bezier(.2,.8,.2,1) both}
+.ch.still{animation:none}
+@keyframes ch{from{opacity:0;transform:translateY(10px) scale(.85);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--fire);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ph{color:#55524b;animation:ph .5s ease both}
+@keyframes ph{from{opacity:0}to{opacity:1}}
+#inp{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px;caret-color:transparent}
+@media (prefers-reduced-motion:reduce){.ch{animation:none}.flame .out,.flame .in{animation:none}.habit.in{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Ofensiva</h1>
+</header>
+<main id="list" aria-label="Hábitos"></main>
+<div id="foot">segure para adicionar · arraste para a direita para remover</div>
+<input id="inp" maxlength="40" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="Nome do hábito">
+<script>
+(function(){
+  var KEY='ofensiva:v1', habits=[];
+  try{habits=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){habits=[]}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(habits))}catch(e){}}
+  function pad(n){return n<10?'0'+n:''+n}
+  function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  function week(){
+    var t=new Date();t.setHours(12,0,0,0);
+    var s=new Date(t);s.setDate(t.getDate()-t.getDay());
+    var out=[];
+    for(var i=0;i<7;i++){var d=new Date(s);d.setDate(s.getDate()+i);out.push({k:key(d),today:key(d)===key(t),future:d>t&&key(d)!==key(t)})}
+    return out;
+  }
+  var list=document.getElementById('list'),foot=document.getElementById('foot'),inp=document.getElementById('inp');
+  var fresh=null;
+
+  function render(){
+    list.innerHTML='';
+    if(!habits.length){
+      var h=document.createElement('p');h.className='hint';
+      h.innerHTML='nenhum hábito ainda.<br>segure a tela para começar.';
+      list.appendChild(h);
+    }
+    var w=week();
+    habits.forEach(function(hb){
+      var row=document.createElement('div');row.className='habit'+(hb.id===fresh?' in':'');row.dataset.id=hb.id;
+      var n=document.createElement('div');n.className='name';n.textContent=hb.name;
+      var ds=document.createElement('div');ds.className='dots';
+      w.forEach(function(day){
+        var b=document.createElement('button');
+        b.className='dot'+(day.today?' today':'')+(day.future?' future':'')+(hb.days&&hb.days[day.k]?' on':'');
+        b.dataset.k=day.k;b.setAttribute('aria-label',day.k);
+        ds.appendChild(b);
+      });
+      row.appendChild(n);row.appendChild(ds);list.appendChild(row);
+    });
+    fresh=null;
+    foot.style.opacity=habits.length?'1':'0';
+  }
+
+  /* marcar dia */
+  list.addEventListener('click',function(e){
+    if(moved){moved=false;return}
+    var b=e.target.closest('.dot');if(!b)return;
+    var id=b.closest('.habit').dataset.id,hb=habits.find(function(x){return x.id===id});
+    if(!hb)return;
+    hb.days=hb.days||{};
+    if(hb.days[b.dataset.k])delete hb.days[b.dataset.k];else hb.days[b.dataset.k]=1;
+    b.classList.toggle('on');save();
+    try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
+  });
+
+  /* arrastar para o lado remove / segurar adiciona */
+  var moved=false,row=null,sx=0,sy=0,dx=0,timer=null,active=false;
+  function clearTimer(){if(timer){clearTimeout(timer);timer=null}}
+  list.addEventListener('pointerdown',function(e){
+    if(draft){finish();active=false;return}
+    sx=e.clientX;sy=e.clientY;dx=0;moved=false;active=true;
+    row=e.target.closest('.habit');
+    if(row){row.classList.add('drag')}
+    else{
+      clearTimer();
+      timer=setTimeout(function(){timer=null;active=false;try{navigator.vibrate&&navigator.vibrate(30)}catch(_){}openAdd()},550);
+    }
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!active)return;
+    var mx=e.clientX-sx,my=e.clientY-sy;
+    if(!row){if(Math.abs(mx)>10||Math.abs(my)>10)clearTimer();return}
+    if(!moved&&Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my))moved=true;
+    if(moved){dx=Math.max(0,mx);row.style.transform='translateX('+dx+'px)';row.style.opacity=Math.max(.25,1-Math.abs(dx)/260)}
+  });
+  function end(){
+    clearTimer();
+    if(row){
+      row.classList.remove('drag');
+      if(moved&&dx>110){
+        var id=row.dataset.id,r=row;r.classList.add('gone');
+        habits=habits.filter(function(h){return h.id!==id});save();
+        setTimeout(render,260);
+      }else{row.style.transform='';row.style.opacity=''}
+      if(moved)setTimeout(function(){moved=false},0);
+    }
+    row=null;active=false;
+    if(draft)inp.focus();
+  }
+  window.addEventListener('pointerup',end);
+  window.addEventListener('pointercancel',end);
+  list.addEventListener('contextmenu',function(e){e.preventDefault()});
+
+  /* novo hábito: aparece já na lista, com o nome se formando */
+  var draft=null,prevLen=0;
+  function paint(from){
+    var n=draft.querySelector('.name');n.innerHTML='';
+    var v=inp.value;
+    if(!v){var ph=document.createElement('span');ph.className='ph';ph.textContent='novo hábito';n.appendChild(ph)}
+    for(var i=0;i<v.length;i++){var c=document.createElement('span');c.className='ch'+(i<from?' still':'');c.textContent=v[i];n.appendChild(c)}
+    var cr=document.createElement('span');cr.className='caret';n.appendChild(cr);
+    prevLen=v.length;
+  }
+  function openAdd(){
+    if(draft)return;
+    var h=list.querySelector('.hint');if(h)h.remove();
+    draft=document.createElement('div');draft.className='habit draft in';
+    var n=document.createElement('div');n.className='name';
+    var ds=document.createElement('div');ds.className='dots';
+    for(var i=0;i<7;i++){var b=document.createElement('button');b.className='dot';ds.appendChild(b)}
+    draft.appendChild(n);draft.appendChild(ds);list.appendChild(draft);
+    inp.value='';prevLen=0;paint(0);inp.focus();
+    try{draft.scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}
+  }
+  function finish(){
+    if(!draft)return;
+    var v=inp.value.trim(),d=draft;draft=null;inp.blur();
+    if(v){var id='h'+Date.now().toString(36);habits.push({id:id,name:v,days:{}});fresh=id;save()}
+    d.remove();render();
+  }
+  inp.addEventListener('input',function(){if(draft)paint(inp.value.length>prevLen?prevLen:inp.value.length)});
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();finish()}else if(e.key==='Escape'){inp.value='';finish()}});
+  inp.addEventListener('blur',function(){setTimeout(function(){if(draft&&document.activeElement!==inp)finish()},150)});
+
+  render();
+})();
+</script>
+</body>
+</html>
