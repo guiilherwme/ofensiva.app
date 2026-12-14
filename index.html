@@ -146,29 +146,55 @@ body #help .beta{margin-top:16px;font-size:10.5px}
 .apoio .trk .fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--fire2),var(--fire));transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
 .apoio .trk.go .fill{width:var(--w);min-width:10px}
 .apoio .mf{font-size:11px;font-weight:500;letter-spacing:.1em;color:#6a665d}
-#hall{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.98);display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(34px + env(safe-area-inset-top,0px)) 26px 60px}
-#hall.open{display:flex}
-#hall .hh{display:flex;align-items:center;justify-content:space-between;margin-top:30px}
-#hall h2{margin:0;font-size:29px;font-weight:700;letter-spacing:.14em;line-height:1}
-#hall .hx{width:46px;height:46px;flex:none;border-radius:50%;border:3px solid #3a3833;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
-#hall .hx svg{width:22px;height:22px;stroke:#8f8a7f;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-#hall .hx:active{transform:scale(.9)}
-#hall .seg{display:flex;gap:10px;margin-top:28px}
-#hall .seg button{flex:1;height:44px;border-radius:22px;border:3px solid #fff;background:none;color:#fff;font:inherit;font-size:12px;font-weight:700;letter-spacing:.18em;cursor:pointer;transition:background .2s,color .2s}
-#hall .seg button.on{background:#fff;color:#000}
-#hall .soon{margin-top:22px;padding:14px 16px;border-radius:14px;border:2px dashed #3a3833;font-size:12px;font-weight:500;letter-spacing:.08em;line-height:1.6;color:#b4afa5;display:flex;gap:12px;align-items:flex-start}
-#hall .soon svg{width:18px;height:18px;flex:none;margin-top:1px;stroke:var(--fire);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#hall .pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin-top:44px}
-#hall .pl{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center}
-#hall .pav{width:58px;height:58px;border-radius:50%;border:2.5px dashed #3a3833;display:flex;align-items:center;justify-content:center;color:#3a3833;font-size:20px;font-weight:600;overflow:hidden}
-#hall .pl.p1 .pav{width:72px;height:72px;border:3px solid #3a3833;font-size:24px}
-#hall .pn{margin-top:10px;font-size:13px;font-weight:600;letter-spacing:.1em;color:#5d5a53;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#hall .pd{margin-top:4px;font-size:11px;font-weight:500;letter-spacing:.14em;color:#4a4742}
-#hall .bar{width:100%;margin-top:12px;border-radius:14px 14px 0 0;border:2.5px solid #2c2a27;border-bottom:0;display:flex;align-items:flex-start;justify-content:center;padding-top:12px;font-size:30px;font-weight:700;color:#3a3833}
-#hall .p1 .bar{height:150px}
-#hall .p2 .bar{height:110px}
-#hall .p3 .bar{height:80px}
-#hall .base{height:3px;background:#2c2a27;margin-top:0}
+#rank{position:fixed;inset:0;z-index:5;background:#000;display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(34px + env(safe-area-inset-top,0px)) 26px 60px}
+#rank.open{display:flex}
+#rank .hh{display:flex;align-items:center;justify-content:space-between;margin-top:30px}
+#rank h2{margin:0;font-size:29px;font-weight:700;letter-spacing:.14em;line-height:1}
+#rank .hx{width:46px;height:46px;flex:none;border-radius:50%;border:3px solid #3a3833;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#rank .hx svg{width:22px;height:22px;stroke:#8f8a7f;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#rank .hx:active{transform:scale(.9)}
+#rank .flt{display:flex;align-items:center;gap:22px;margin-top:26px}
+#rank .flt button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 0;font:inherit;font-size:11px;font-weight:600;letter-spacing:.2em;color:#5d5a53;cursor:pointer;transition:color .2s}
+#rank .flt button.on{color:#fff;border-bottom-color:#fff}
+#rank .sub{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:11px;font-weight:500;letter-spacing:.14em;color:#5d5a53}
+#rank .rlnk{background:none;border:0;padding:8px 0;font:inherit;font-size:11px;font-weight:600;letter-spacing:.16em;color:#8f8a7f;cursor:pointer}
+#rank .rlnk:active{color:#fff}
+#rank .rl{margin-top:14px}
+#rank .rr{border-bottom:1px solid #1a1917}
+#rank .rr.sep{border-bottom:1px solid #3a3833}
+#rank .rw{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#rank .pos{width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;border:2.5px solid transparent}
+#rank .pos.g1{border-color:#ffd45c;color:#ffd45c}
+#rank .pos.g2{border-color:#cfd3da;color:#cfd3da}
+#rank .pos.g3{border-color:#d08a52;color:#d08a52}
+#rank .fav{width:42px;height:42px;flex:none;border-radius:50%;border:2.5px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;background:#000}
+#rank .fav img{width:100%;height:100%;object-fit:cover;display:block}
+#rank .rn{flex:1;min-width:0;font-size:15px;font-weight:600;letter-spacing:.1em;overflow-wrap:anywhere}
+#rank .rn small{display:block;margin-top:2px;font-size:10px;font-weight:500;letter-spacing:.16em;color:#5d5a53}
+#rank .rf{flex:none;width:42px;height:46px;display:flex;align-items:center;justify-content:center}
+#rank .rf svg{width:100%;height:100%;overflow:visible}
+#rank .rr.me .rn small{color:var(--fire)}
+#rank .rh{display:none;padding:0 0 14px 42px}
+#rank .rr.open .rh{display:block}
+#rank .rh .cs{margin:0 0 8px}
+#rank .chips{display:flex;flex-wrap:wrap;gap:6px}
+#rank .chip{padding:5px 11px;border:1.5px solid #34312c;border-radius:999px;font-size:11px;font-weight:500;letter-spacing:.06em;color:#b4afa5;text-transform:none;overflow-wrap:anywhere}
+#rank .cs{margin:22px 0 8px;font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--dim)}
+#rank .con h3{margin:30px 0 12px;font-size:20px;font-weight:700;letter-spacing:.1em}
+#rank .con p,#rank .stp p{margin:0 0 6px;display:block;font-size:13px;font-weight:500;letter-spacing:.04em;line-height:1.7;color:#b4afa5;text-transform:none}
+#rank .con p::before,#rank .stp p::before{content:none}
+#rank .con .q{margin:22px 0;padding:2px 0 2px 16px;border-left:3px solid var(--fire);font-size:14px;font-weight:500;letter-spacing:.03em;line-height:1.75;color:#f2ece0;text-transform:none}
+#rank .cchk{display:flex;align-items:flex-start;gap:14px;margin-top:26px;font-size:12px;font-weight:500;letter-spacing:.04em;line-height:1.6;color:#b4afa5;text-transform:none;cursor:pointer}
+#rank .cchk input{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;border:3px solid #fff;border-radius:50%;background:transparent;transition:background .2s}
+#rank .cchk input:checked{background:#fff}
+#rank .rbtn{width:100%;height:50px;margin-top:22px;border:0;border-radius:26px;background:#fff;color:#000;font:inherit;font-size:13px;font-weight:700;letter-spacing:.14em;cursor:pointer;transition:opacity .2s,transform .15s}
+#rank .rbtn:active{transform:scale(.97)}
+#rank .rbtn.off{opacity:.3}
+#rank select{width:100%;margin-top:10px;background:#000;border:1px solid #34312c;border-radius:14px;color:#fff;font:inherit;font-size:15px;font-weight:600;letter-spacing:.1em;padding:13px 14px;outline:none;-webkit-appearance:none;appearance:none}
+#rank .rmsg{min-height:18px;margin-top:12px;font-size:12px;font-weight:500;letter-spacing:.06em;line-height:1.5;color:#b4afa5;text-transform:none}
+#rank .rfoot{margin-top:34px;text-align:center}
+#rank .hint{margin:50px 0 0;text-align:center;color:var(--dim);font-size:14px;letter-spacing:.1em;line-height:1.8;display:block}
+#rank .hint::before{content:none}
 #dock button{flex:none;width:52px;height:52px;background:none;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#000}
 #dock svg{width:24px;height:24px}
 #dock #tg svg{transition:transform .4s ease}
@@ -313,17 +339,10 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     <p class="legal">Ao continuar, você concorda com os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></p>
   </div></div>
 </div>
-<div id="dock"><button id="tg" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" id="gear" aria-label="Entendendo o app"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="it" id="face" aria-label="Amigos"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.500h.01M15 9.500h.01"/></svg></button><button class="it" id="trophy" aria-label="Hall"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></button></div>
-<div id="hall" role="dialog" aria-label="Hall">
-  <div class="hh"><h2>Hall</h2><button class="hx" id="hx" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="seg" role="tablist"><button class="on" id="hg" type="button" role="tab" aria-selected="true">GLOBAL</button><button id="hr" type="button" role="tab" aria-selected="false">REGIONAL</button></div>
-  <div class="soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v5l3 2"/></svg><span>A competição ainda não começou. Quando abrir, quem tiver as maiores ofensivas aparece aqui.</span></div>
-  <div class="pod">
-    <div class="pl p2"><div class="pav">?</div><div class="pn">---</div><div class="pd">0 DIAS</div><div class="bar">2</div></div>
-    <div class="pl p1"><div class="pav">?</div><div class="pn">---</div><div class="pd">0 DIAS</div><div class="bar">1</div></div>
-    <div class="pl p3"><div class="pav">?</div><div class="pn">---</div><div class="pd">0 DIAS</div><div class="bar">3</div></div>
-  </div>
-  <div class="base"></div>
+<div id="dock"><button id="tg" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="it" id="gear" aria-label="Entendendo o app"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="it" id="face" aria-label="Amigos"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.500h.01M15 9.500h.01"/></svg></button><button class="it" id="trophy" aria-label="Rank"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></button></div>
+<div id="rank" role="dialog" aria-label="Rank">
+  <div class="hh"><h2>Rank</h2><button class="hx" id="hx" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="rbody"></div>
 </div>
 <div id="onb" role="dialog" aria-label="Boas-vindas">
   <div class="stage" id="stage"></div>
@@ -482,6 +501,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     el.classList.toggle('lit',n>0);
     var tx=document.getElementById('snum'),L=String(n).length;
     tx.textContent=n;tx.setAttribute('font-size',L>2?'4.5':L>1?'5.8':'7');
+    queueRank();
   }
 
   /* marcar dia */
@@ -625,12 +645,8 @@ body #help .beta{margin-top:16px;font-size:10.5px}
   document.getElementById('tg').addEventListener('click',function(){dock.classList.toggle('open')});
   document.getElementById('gear').addEventListener('click',function(){dock.classList.remove('open')});
   document.getElementById('face').addEventListener('click',function(){dock.classList.remove('open');if(!session)openLogin();else openFriends()});
-  var hall=document.getElementById('hall'),hg=document.getElementById('hg'),hrg=document.getElementById('hr');
-  function hallTab(g){hg.classList.toggle('on',g);hrg.classList.toggle('on',!g);hg.setAttribute('aria-selected',g);hrg.setAttribute('aria-selected',!g)}
-  hg.addEventListener('click',function(){hallTab(true)});
-  hrg.addEventListener('click',function(){hallTab(false)});
-  document.getElementById('trophy').addEventListener('click',function(){dock.classList.remove('open');if(!session)openLogin();else{hallTab(true);hall.classList.add('open')}});
-  document.getElementById('hx').addEventListener('click',function(){hall.classList.remove('open')});
+  document.getElementById('trophy').addEventListener('click',function(){dock.classList.remove('open');if(!session)openLogin();else openRank()});
+  document.getElementById('hx').addEventListener('click',function(){document.getElementById('rank').classList.remove('open')});
   document.addEventListener('pointerdown',function(e){if(editing&&!editing.row.contains(e.target)&&!list.contains(e.target))finishEdit();if(dock.classList.contains('open')&&!dock.contains(e.target))dock.classList.remove('open')});
   var help=document.getElementById('help');
   var GOAL=40,RAISED=0.83,trk=document.getElementById('trk');
@@ -707,7 +723,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       if(login.classList.contains('open'))enter();
       if(syncedFor!==session.user.id){syncedFor=session.user.id;syncProfile()}
     }else{
-      syncedFor=null;myCode='';setReq(0);
+      syncedFor=null;myCode='';setReq(0);rankOn=false;
       try{localStorage.removeItem('ofensiva:code')}catch(e){}
     }
     renderAcct();
@@ -835,6 +851,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
         renderAcct();
       }
     });
+    refreshRank();
     fetchFriends(function(rows){setReq(rows.filter(function(f){return f.f_dir==='in'}).length)});
   }
   function fetchFriends(cb){
@@ -925,6 +942,159 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok,function(){});
   });
   document.addEventListener('visibilitychange',function(){if(!document.hidden)syncProfile()});
+
+  /* ===== rank ===== */
+  var rankOn=false,rsT=null,rview='global',rme=null,rleaveT=null;
+  var rankEl=document.getElementById('rank'),rbody=document.getElementById('rbody');
+  var UFS=[['AC','Acre'],['AL','Alagoas'],['AP','Amapá'],['AM','Amazonas'],['BA','Bahia'],['CE','Ceará'],['DF','Distrito Federal'],['ES','Espírito Santo'],['GO','Goiás'],['MA','Maranhão'],['MT','Mato Grosso'],['MS','Mato Grosso do Sul'],['MG','Minas Gerais'],['PA','Pará'],['PB','Paraíba'],['PR','Paraná'],['PE','Pernambuco'],['PI','Piauí'],['RJ','Rio de Janeiro'],['RN','Rio Grande do Norte'],['RS','Rio Grande do Sul'],['RO','Rondônia'],['RR','Roraima'],['SC','Santa Catarina'],['SP','São Paulo'],['SE','Sergipe'],['TO','Tocantins']];
+  function syncRank(){
+    if(!sb||!session||!rankOn)return Promise.resolve();
+    return sb.rpc('sync_rank',{p_streak:calcStreak(),p_habits:habits.map(function(h){return h.name})});
+  }
+  function queueRank(){if(!rankOn)return;clearTimeout(rsT);rsT=setTimeout(syncRank,1500)}
+  function rankMe(cb){
+    sb.rpc('rank_me').then(function(r){
+      if(r.error){cb(null);return}
+      var row=r.data&&(Array.isArray(r.data)?r.data[0]:r.data);
+      rme=row||{r_in:false,r_state:null};cb(rme);
+    });
+  }
+  function refreshRank(){
+    if(!sb||!session)return;
+    rankMe(function(m){if(!m)return;rankOn=!!m.r_in;if(rankOn)syncRank()});
+  }
+  function rflame(n,i){
+    var s=null,k;for(k=0;k<STAGES.length;k++){if(n>=STAGES[k][0]){s=STAGES[k];break}}
+    var c1=s?s[1]:'#3a3a3a',c2=s?s[2]:'#262626',c3=s?s[3]:'#4a4a4a',cn=s?s[5]:'#8a857a',g=s?s[4]:'rgba(0,0,0,0)';
+    var L=String(n).length,fs=L>2?4.5:L>1?5.8:7;
+    return '<svg viewBox="2 3 22 24" aria-hidden="true" style="filter:drop-shadow(0 0 5px '+g+')"><defs><linearGradient id="rg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><path d="M4 11c0-1.700 1.200-3 3-3 1.200 0 2.200.6 3 1.300 1-.9 2-2 2-3.600 0-.9.800-1.500 1.700-1C18.700 6.600 22 11.200 22 16.500a9 9 0 0 1-18 0z" fill="url(#rg'+i+')"/><path d="M13 10.500c2.400 3 5 5 5 8.500a5 5 0 0 1-10 0c0-3.500 2.600-5.500 5-8.500z" fill="'+c3+'" opacity=".92"/><text x="13" y="19.400" text-anchor="middle" dominant-baseline="central" font-size="'+fs+'" font-weight="900" fill="'+cn+'" style="font-family:Nunito,ui-rounded,system-ui,sans-serif">'+n+'</text></svg>';
+  }
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function openRank(){
+    if(!sb||!session)return;
+    rankEl.classList.add('open');rbody.innerHTML='';rbody.appendChild(el('p','hint','carregando...'));
+    rankMe(function(m){
+      if(!m){rbody.innerHTML='';rbody.appendChild(el('p','hint','não foi possível carregar. tente de novo.'));return}
+      rankOn=!!m.r_in;
+      if(!m.r_in)renderConsent();else{rview='global';loadRank()}
+    });
+  }
+  function renderConsent(){
+    rbody.innerHTML='<div class="con"><h3>Antes de entrar</h3>'
+     +'<p>O Rank é uma competição aberta entre quem usa o Ofensiva. Para participar, precisamos do seu consentimento.</p>'
+     +'<div class="cs">O QUE OS OUTROS PARTICIPANTES VÃO VER</div>'
+     +'<p>Seu nome, sua foto, seu estado (se você informar), sua sequência atual e a lista dos hábitos que você tem ativos.</p>'
+     +'<div class="cs">POR QUE MOSTRAMOS OS HÁBITOS</div>'
+     +'<p>Para a disputa ser justa. Ao ver os hábitos de todo mundo, dá para perceber quem está inflando a sequência com coisas superficiais, como "respirar" ou "abrir o app".</p>'
+     +'<blockquote class="q">Aqui ninguém vence os outros. Você supera quem foi ontem. Um hábito inventado só para encher a barra engana uma única pessoa: você. Crie hábitos que realmente te custam um pouco, marque só o que de fato fez e deixe a sua sequência contar a verdade sobre a sua evolução.</blockquote>'
+     +'<p>Você pode sair quando quiser. Ao sair, seus hábitos e sua sequência deixam de aparecer na hora.</p>'
+     +'<label class="cchk"><input type="checkbox" id="rc1"><span>Concordo em deixar os outros participantes verem meus hábitos ativos e me comprometo a ser honesto.</span></label>'
+     +'<button class="rbtn off" id="rjoin" type="button">ENTRAR NA COMPETIÇÃO</button><div class="rmsg" id="rmsg"></div></div>';
+    var c=document.getElementById('rc1'),j=document.getElementById('rjoin'),m=document.getElementById('rmsg');
+    c.addEventListener('change',function(){j.classList.toggle('off',!c.checked)});
+    j.addEventListener('click',function(){
+      if(!c.checked){nope(document.querySelector('#rank .cchk'));return}
+      m.textContent='Entrando...';
+      sb.rpc('join_rank').then(function(r){
+        if(r.error||r.data!=='ok'){m.textContent='Não foi possível entrar. Tente de novo.';return}
+        rankOn=true;if(rme)rme.r_in=true;
+        syncRank().then(function(){rview='global';loadRank()});
+      });
+    });
+  }
+  function renderFilters(){
+    var f=el('div','flt'),g=el('button',rview==='global'?'on':'','GLOBAL'),r=el('button',rview==='region'?'on':'','REGIONAL'+(rme&&rme.r_state?' · '+rme.r_state:''));
+    g.type=r.type='button';
+    g.addEventListener('click',function(){if(rview!=='global'){rview='global';loadRank()}});
+    r.addEventListener('click',function(){
+      if(rview==='region')return;
+      if(!rme||!rme.r_state){renderState();return}
+      rview='region';loadRank();
+    });
+    f.appendChild(g);f.appendChild(r);return f;
+  }
+  function renderState(){
+    rbody.innerHTML='';rbody.appendChild(renderFilters());
+    var w=el('div','stp');
+    w.appendChild(el('div','cs','SEU ESTADO'));
+    w.appendChild(el('p',null,'Usado só para o rank regional. Guardamos apenas a sigla do estado, nunca a sua posição. Você só pode trocar de estado 1 vez por mês.'));
+    var sel=document.createElement('select');sel.setAttribute('aria-label','Estado');
+    var o0=el('option',null,'Escolha o estado');o0.value='';sel.appendChild(o0);
+    UFS.forEach(function(u){var o=el('option',null,u[1]+' ('+u[0]+')');o.value=u[0];if(rme&&rme.r_state===u[0])o.selected=true;sel.appendChild(o)});
+    w.appendChild(sel);
+    var save=el('button','rbtn','SALVAR');save.type='button';w.appendChild(save);
+    var geo=el('button','rlnk','USAR MINHA LOCALIZAÇÃO');geo.type='button';
+    var can=el('button','rlnk','CANCELAR');can.type='button';
+    var row=el('div','sub');row.appendChild(geo);row.appendChild(can);w.appendChild(row);
+    var msg=el('div','rmsg');w.appendChild(msg);
+    rbody.appendChild(w);
+    can.addEventListener('click',function(){rview='global';loadRank()});
+    save.addEventListener('click',function(){
+      if(!sel.value){msg.textContent='Escolha um estado.';return}
+      msg.textContent='Salvando...';
+      sb.rpc('set_state',{p_state:sel.value}).then(function(r){
+        if(r.error){msg.textContent='Não foi possível salvar.';return}
+        if(r.data==='too_soon'){msg.textContent='Você só pode trocar de estado 1 vez por mês.';return}
+        if(r.data!=='ok'){msg.textContent='Estado inválido.';return}
+        if(rme)rme.r_state=sel.value;rview='region';loadRank();
+      });
+    });
+    geo.addEventListener('click',function(){
+      if(!navigator.geolocation){msg.textContent='Seu aparelho não permite detectar. Escolha na lista.';return}
+      msg.textContent='Detectando...';
+      navigator.geolocation.getCurrentPosition(function(pos){
+        var u='https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=pt&latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude);
+        fetch(u).then(function(r){return r.json()}).then(function(j){
+          var c=String(j.principalSubdivisionCode||'').replace('BR-','');
+          var ok=j.countryCode==='BR'&&UFS.some(function(x){return x[0]===c});
+          if(ok){sel.value=c;msg.textContent='Estado detectado. Confira e toque em salvar.'}
+          else msg.textContent='Não foi possível identificar o estado. Escolha na lista.';
+        }).catch(function(){msg.textContent='Não foi possível identificar o estado. Escolha na lista.'});
+      },function(){msg.textContent='Sem acesso à localização. Escolha na lista.'},{timeout:10000,maximumAge:600000});
+    });
+  }
+  function loadRank(){
+    rbody.innerHTML='';rbody.appendChild(renderFilters());
+    var box=el('div','rl');box.appendChild(el('p','hint','carregando...'));rbody.appendChild(box);
+    if(rview==='region'&&rme&&rme.r_state){
+      var sb2=el('div','sub');sb2.appendChild(el('span',null,'ESTADO: '+rme.r_state));
+      var ch=el('button','rlnk','TROCAR');ch.type='button';ch.addEventListener('click',renderState);sb2.appendChild(ch);
+      rbody.insertBefore(sb2,box);
+    }
+    sb.rpc('get_rank',{p_scope:rview==='region'?'region':'global'}).then(function(r){
+      box.innerHTML='';
+      if(r.error){box.appendChild(el('p','hint','não foi possível carregar. tente de novo.'));return}
+      var rows=r.data||[];
+      if(!rows.length)box.appendChild(el('p','hint',rview==='region'?'ninguém do seu estado na competição ainda.':'ninguém na competição ainda.'));
+      rows.forEach(function(u,i){
+        var rr=el('div','rr'+(u.r_me?' me':'')+(i===2?' sep':'')),rw=el('div','rw');
+        rw.appendChild(el('div','pos'+(i<3?' g'+(i+1):''),i<3?String(i+1):''));
+        rw.appendChild(mkAv(u.r_avatar,u.r_name));
+        var n=el('div','rn',u.r_name||'Sem nome');
+        var tag=(u.r_me?'VOCÊ':'')+(u.r_me&&u.r_state?' · ':'')+(u.r_state||'');
+        if(tag)n.appendChild(el('small',null,tag));
+        rw.appendChild(n);
+        var f=el('div','rf');f.innerHTML=rflame(Number(u.r_streak)||0,i);rw.appendChild(f);
+        rr.appendChild(rw);
+        var h=el('div','rh');h.appendChild(el('div','cs','HÁBITOS ATIVOS'));
+        var cp=el('div','chips'),hs=u.r_habits||[];
+        if(!hs.length)cp.appendChild(el('span','chip','nenhum hábito'));
+        hs.forEach(function(x){cp.appendChild(el('span','chip',x))});
+        h.appendChild(cp);rr.appendChild(h);
+        rw.addEventListener('click',function(){rr.classList.toggle('open')});
+        box.appendChild(rr);
+      });
+      var ft=el('div','rfoot'),lv=el('button','rlnk','SAIR DA COMPETIÇÃO');lv.type='button';
+      lv.addEventListener('click',function(){
+        if(lv.dataset.c!=='1'){lv.dataset.c='1';lv.textContent='TOQUE DE NOVO PARA CONFIRMAR';clearTimeout(rleaveT);rleaveT=setTimeout(function(){lv.dataset.c='';lv.textContent='SAIR DA COMPETIÇÃO'},3500);return}
+        sb.rpc('leave_rank').then(function(x){
+          if(x.error){toast('Não foi possível sair');return}
+          rankOn=false;if(rme)rme.r_in=false;rankEl.classList.remove('open');toast('Você saiu da competição');
+        });
+      });
+      ft.appendChild(lv);box.appendChild(ft);
+    });
+  }
 
   var guest=false;try{guest=localStorage.getItem('ofensiva:guest')==='1'}catch(e){}
   if(sb){
