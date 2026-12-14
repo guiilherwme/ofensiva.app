@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Nunito:wght@900&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <style>
 :root{
@@ -34,7 +34,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;pa
 }
 h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 #list{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:56px 26px 90px;touch-action:pan-y;overflow-x:hidden}
-.habit{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:18px 0;
+.habit{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:18px 0;
   touch-action:pan-y;transition:transform .25s ease,opacity .25s ease}
 .habit.drag{transition:none}
 .habit.gone{transform:translateX(120%)!important;opacity:0}
@@ -47,8 +47,12 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 .dot:active{transform:scale(.88)}
 .dot.on{background:#fff;border-color:#fff}
 .dot{position:relative}
-.dot.rest,.dot.rest.on{border-color:transparent;background:transparent;box-shadow:none}
-.dot.rest::after{content:"";position:absolute;left:50%;top:50%;width:22%;height:22%;border-radius:50%;background:#4a4742;transform:translate(-50%,-50%)}
+.dot.rest,.dot.rest.on{border-color:#2c2a27;background:transparent;box-shadow:none}
+#streak{position:relative;width:58px;height:66px;flex:none;margin-top:-6px;--s1:#3a3a3a;--s2:#262626;--s3:#4a4a4a;--sg:rgba(0,0,0,0)}
+#streak .sflame{width:100%;height:100%;overflow:visible;transform-origin:50% 100%;filter:drop-shadow(0 0 10px var(--sg))}
+#streak.lit .sflame{animation:flick 1.4s ease-in-out infinite}
+#streak{--sn:#8a857a}
+#streak .sflame text{letter-spacing:0;text-transform:none}
 .habit.editing .dot.rest,.habit.editing .dot.rest.on{border:3px solid #2c2a27;background:transparent}
 .habit.editing .dot.rest::after{display:none}
 #list.editmode .habit:not(.editing){opacity:.28}
@@ -101,12 +105,16 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 .v-rest{gap:8px}
 .v-rest i{display:block;width:24px;height:24px;flex:none;border:3px solid #fff;border-radius:50%;position:relative}
 .v-rest i.z{animation:rs 3.6s ease-in-out infinite}
-.v-rest i.z::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#4a4742;opacity:0;animation:rsd 3.6s ease-in-out infinite}
-@keyframes rs{0%,25%{border-color:#fff}45%,65%{border-color:#2c2a27}80%,100%{border-color:transparent}}
-@keyframes rsd{0%,70%{opacity:0}85%,100%{opacity:1}}
+@keyframes rs{0%,25%{border-color:#fff}50%,100%{border-color:#2c2a27}}
 .v-slide .r{animation:sl 2.2s ease-in-out infinite}
 @keyframes sl{0%{transform:translateX(0);opacity:1}70%,100%{transform:translateX(96px);opacity:0}}
 .v-flame .flame{width:44px;height:48px}
+.agree{margin-top:34px;display:flex;flex-direction:column;gap:18px}
+.agree label{display:flex;align-items:flex-start;gap:14px;font-size:12px;font-weight:500;letter-spacing:.05em;line-height:1.55;color:#b4afa5;text-transform:none;cursor:pointer}
+.card .agree input{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;padding:0;border:3px solid #fff;border-radius:50%;background:transparent;transition:background .2s}
+.card .agree input:checked{background:#fff}
+.agree a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+#onb .nx.off{opacity:.3}
 .card input{width:100%;margin-top:26px;background:none;border:0;border-bottom:3px solid #fff;border-radius:0;color:#fff;font:inherit;font-size:24px;font-weight:600;letter-spacing:.1em;padding:8px 0;outline:none;text-transform:uppercase}
 #onb .pg{display:flex;gap:9px}
 #onb .pg i{width:9px;height:9px;border:2px solid #fff;border-radius:50%;transition:background .3s}
@@ -194,12 +202,50 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 #help p::before{content:"";flex:none;width:10px;height:10px;margin-top:6px;border:2.5px solid #fff;border-radius:50%}
 .hfoot{position:fixed;left:0;right:0;bottom:0;z-index:1;padding:36px 30px calc(26px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,rgba(0,0,0,0),#000 42%);display:flex;flex-direction:column;align-items:center;gap:18px}
 #help .close{text-align:center;font-size:11px;letter-spacing:.2em;color:#4a4740}
+.acct .myid{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.acct .myid[hidden]{display:none}
+.acct .myid .lbl{font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--dim)}
+.acct .myid button{background:none;border:0;padding:8px 0;color:#fff;font:inherit;font-size:16px;font-weight:700;letter-spacing:.14em;cursor:pointer;display:flex;align-items:center;gap:10px}
+.acct .myid svg{width:16px;height:16px;flex:none}
+#tg,#face{position:relative}
+.badge::after{content:"";position:absolute;top:7px;right:7px;width:11px;height:11px;border-radius:50%;background:var(--fire);border:2px solid #fff}
+#friends{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.98);display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(34px + env(safe-area-inset-top,0px)) 26px 60px}
+#friends.open{display:flex}
+#friends .fh{display:flex;align-items:center;justify-content:space-between;margin-top:30px}
+#friends h2{margin:0;font-size:29px;font-weight:700;letter-spacing:.14em;line-height:1}
+#friends .fb{display:flex;gap:10px}
+#friends .ib{width:46px;height:46px;flex:none;border-radius:50%;border:3px solid #fff;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s,background .2s}
+#friends .ib svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#friends .ib:active{transform:scale(.9)}
+#friends .ib.on,#friends .ib.ok{background:#fff}
+#friends .ib.on svg,#friends .ib.ok svg{stroke:#000}
+#friends .ib.sm{width:38px;height:38px;border-width:2.5px}
+#friends .ib.sm svg{width:18px;height:18px}
+#friends .ib.ghost{border-color:#3a3833}
+#friends .ib.ghost svg{stroke:#8f8a7f}
+#friends .fbox{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .3s ease}
+#friends .fbox.on{max-height:130px;opacity:1}
+#friends .erow2{display:flex;align-items:center;gap:8px;margin-top:26px;border-bottom:3px solid #fff}
+#friends .erow2 .hash{font-size:24px;font-weight:600;color:var(--dim)}
+#friends .erow2 input{flex:1;min-width:0;background:none;border:0;border-radius:0;outline:none;color:#fff;font:inherit;font-size:24px;font-weight:600;letter-spacing:.16em;padding:8px 0}
+#friends .erow2 input::placeholder{color:#55524b;font-size:14px;letter-spacing:.14em}
+#friends .erow2 button{background:none;border:0;padding:8px 0 8px 10px;display:flex;cursor:pointer;transition:transform .2s}
+#friends .erow2 button:active{transform:translateX(4px)}
+#friends .fmsg{min-height:18px;margin-top:10px;font-size:12px;font-weight:500;letter-spacing:.08em;line-height:1.5;color:#b4afa5}
+#friends .fs{margin:34px 0 6px;font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--dim)}
+#friends .frow{display:flex;align-items:center;gap:14px;padding:12px 0}
+#friends .fav{width:46px;height:46px;flex:none;border-radius:50%;border:2.5px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;background:#000}
+#friends .fav img{width:100%;height:100%;object-fit:cover;display:block}
+#friends .fn{flex:1;min-width:0;font-size:16px;font-weight:600;letter-spacing:.1em;overflow-wrap:anywhere}
+#friends .ftag{font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--dim)}
+#friends .fhint{margin:60px 0 0;text-align:center;color:var(--dim);font-size:14px;letter-spacing:.1em;line-height:1.8}
 @media (prefers-reduced-motion:reduce){.flame.lit{animation:none}.ch{animation:none}.flame .out,.flame .in{animation:none}.habit.in{animation:none}}
 </style>
 </head>
 <body>
 <header>
   <div class="ttl"><h1>Ofensiva</h1><div id="who"></div></div>
+  <div id="streak" aria-label="Dias seguidos"><svg class="sflame" viewBox="2 3 22 24" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient></defs><path d="M4 11c0-1.700 1.200-3 3-3 1.200 0 2.200.6 3 1.300 1-.9 2-2 2-3.600 0-.9.800-1.500 1.700-1C18.700 6.600 22 11.200 22 16.500a9 9 0 0 1-18 0z" fill="url(#sg)"/><path d="M13 10.500c2.400 3 5 5 5 8.500a5 5 0 0 1-10 0c0-3.500 2.600-5.500 5-8.500z" style="fill:var(--s3);opacity:.92"/><text id="snum" x="13" y="19.400" text-anchor="middle" dominant-baseline="central" font-size="7" font-weight="900" style="fill:var(--sn);font-family:'Nunito',ui-rounded,'SF Pro Rounded','Varela Round',system-ui,sans-serif">0</text></svg></div>
 </header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="fo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".55" stop-color="#9a9a9a"/><stop offset="1" stop-color="#4d4d4d"/></linearGradient></defs></svg>
@@ -225,6 +271,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 <div id="help" role="dialog" aria-label="Entendendo o app">
   <div class="acct" id="acct">
     <div class="row"><div class="av" id="av"></div><div class="ai"><div class="an" id="an"></div><div class="as" id="as"></div></div></div>
+    <div class="myid" id="myid" hidden><span class="lbl">SEU ID</span><button id="idb" type="button" aria-label="Copiar ID"><span id="idv">#</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></div>
     <div class="rbox" id="rbox">
       <input id="rin" maxlength="20" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="Novo nome">
       <div class="note">Você só pode alterar o nome 1 vez por mês.</div>
@@ -234,14 +281,6 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
     <div class="note" id="rnote"></div>
   </div>
   <div class="beta"><b>BETA</b><span>O Ofensiva está em fase de testes. Podem ocorrer erros e mudanças. Seus hábitos ficam salvos só neste aparelho.</span></div>
-  <h2>ENTENDENDO O APP</h2>
-  <p>Segure a tela vazia para criar um hábito</p>
-  <p>As 7 bolinhas são os dias da semana, de domingo a sábado. Todo domingo uma nova semana começa e elas recomeçam vazias</p>
-  <p>Só a bolinha de hoje pode ser marcada, um dia por vez</p>
-  <p>A chama acende quando hoje está marcado</p>
-  <p>Segure um hábito para editar o nome</p>
-  <p>Ao editar, toque nos dias em que você não faz o hábito: eles viram um pontinho e não precisam ser marcados</p>
-  <p>Arraste um hábito para a direita para remover</p>
   <div class="apoio" id="apoio">
     <div class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span>Doe um café</span></div>
     <div class="at">O Ofensiva é gratuito. Estamos juntando para registrar um domínio próprio para o app, e cada café ajuda a chegar lá.</div>
@@ -253,6 +292,17 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
     <div class="legal"><a href="termos.html" target="_blank" rel="noopener">Termos de uso</a><a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></div>
     <span class="close">Toque para fechar</span>
   </div>
+</div>
+<div id="friends" role="dialog" aria-label="Amigos">
+  <div class="fh"><h2>Amigos</h2><div class="fb">
+    <button class="ib" id="fadd" type="button" aria-label="Adicionar amigo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="ib ghost" id="fx" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div></div>
+  <div class="fbox" id="fbox">
+    <div class="erow2"><span class="hash">#</span><input id="fcode" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="ID DO AMIGO" aria-label="ID do amigo"><button id="fsend" type="button" aria-label="Enviar solicitação"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    <div class="fmsg" id="fmsg"></div>
+  </div>
+  <div id="fbody"></div>
 </div>
 <input id="inp" maxlength="40" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="Nome do hábito">
 <script>
@@ -328,6 +378,47 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
       row.appendChild(top);row.appendChild(ds);list.appendChild(row);
     });
     fresh=null;
+    updateStreak();
+  }
+
+  /* sequência de dias sem perder nenhum hábito */
+  habits.forEach(function(hb){
+    if(!hb.created){var ks=Object.keys(hb.days||{}).sort();hb.created=ks.length?ks[0]:key(new Date())}
+  });
+  function calcStreak(){
+    if(!habits.length)return 0;
+    var earliest=habits.reduce(function(m,h){return h.created<m?h.created:m},'9999-99-99');
+    var t=new Date();t.setHours(12,0,0,0);
+    var n=0;
+    for(var i=0;i<3650;i++){
+      var d=new Date(t);d.setDate(t.getDate()-i);
+      var k=key(d);if(k<earliest)break;
+      var wd=d.getDay(),act=habits.filter(function(h){return h.created<=k&&(h.off||[]).indexOf(wd)<0});
+      if(!act.length)continue;
+      var ok=act.every(function(h){return h.days&&h.days[k]});
+      if(ok)n++;
+      else if(i>0)break;
+    }
+    return n;
+  }
+  var STAGES=[
+    [100,'#9fb8ff','#5b2bd6','#f2f5ff','rgba(120,110,255,.75)','#2a1470'],
+    [60,'#d070ff','#6a1fd1','#f6e0ff','rgba(170,70,255,.7)','#3d0f7a'],
+    [30,'#ff4b7e','#a3104f','#ffd6e2','rgba(255,50,120,.65)','#6a0830'],
+    [14,'#ff5a2a','#c9121a','#ffc9b3','rgba(255,60,30,.65)','#7a0a10'],
+    [7,'#ff9a2e','#ff4a1a','#ffe3b8','rgba(255,110,30,.6)','#8a2a00'],
+    [3,'#ffd45c','#ff8a1f','#fff3c4','rgba(255,160,40,.55)','#8a3a00'],
+    [1,'#ffe98a','#ffb02e','#fffbe0','rgba(255,200,60,.5)','#7a4400']
+  ];
+  function updateStreak(){
+    var el=document.getElementById('streak');if(!el)return;
+    var n=calcStreak(),s=null;
+    for(var i=0;i<STAGES.length;i++){if(n>=STAGES[i][0]){s=STAGES[i];break}}
+    if(s){el.style.setProperty('--s1',s[1]);el.style.setProperty('--s2',s[2]);el.style.setProperty('--s3',s[3]);el.style.setProperty('--sg',s[4]);el.style.setProperty('--sn',s[5])}
+    else{['--s1','--s2','--s3','--sg','--sn'].forEach(function(p){el.style.removeProperty(p)})}
+    el.classList.toggle('lit',n>0);
+    var tx=document.getElementById('snum'),L=String(n).length;
+    tx.textContent=n;tx.setAttribute('font-size',L>2?'4.5':L>1?'5.8':'7');
   }
 
   /* marcar dia */
@@ -343,6 +434,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
     hb.days=hb.days||{};
     if(hb.days[b.dataset.k])delete hb.days[b.dataset.k];else hb.days[b.dataset.k]=1;
     b.classList.toggle('on');save();
+    updateStreak();
     var on=!!hb.days[b.dataset.k];b.closest('.habit').querySelector('.flame').classList.toggle('lit',on);if(on)playFlame();
     try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
   });
@@ -459,7 +551,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
   function finish(){
     if(!draft)return;
     var v=inp.value.trim(),d=draft;draft=null;inp.blur();
-    if(v){var id='h'+Date.now().toString(36);habits.push({id:id,name:v,days:{}});fresh=id;save()}
+    if(v){var id='h'+Date.now().toString(36);habits.push({id:id,name:v,days:{},created:key(new Date())});fresh=id;save()}
     d.remove();render();
   }
   inp.addEventListener('input',function(){if(draft||editing)paint(inp.value.length>prevLen?prevLen:inp.value.length)});
@@ -469,7 +561,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
   var dock=document.getElementById('dock');
   document.getElementById('tg').addEventListener('click',function(){dock.classList.toggle('open')});
   document.getElementById('gear').addEventListener('click',function(){dock.classList.remove('open')});
-  document.getElementById('face').addEventListener('click',function(){dock.classList.remove('open');if(!session)openLogin();else toast('Amigos em breve')});
+  document.getElementById('face').addEventListener('click',function(){dock.classList.remove('open');if(!session)openLogin();else openFriends()});
   document.addEventListener('pointerdown',function(e){if(editing&&!editing.row.contains(e.target)&&!list.contains(e.target))finishEdit();if(dock.classList.contains('open')&&!dock.contains(e.target))dock.classList.remove('open')});
   var help=document.getElementById('help');
   document.getElementById('gear').addEventListener('click',function(){closeRename();renderAcct();help.classList.add('open')});
@@ -483,7 +575,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
     {v:'<div class="vis v-flame">'+FLAME(true)+'</div>',t:'Acenda',d:'Ao marcar hoje, a chama do hábito acende.'},
     {v:'<div class="vis v-slide"><div class="r"></div></div>',t:'Arraste',d:'Arraste um hábito para a direita para removê-lo.'},
     {v:'<div class="vis v-pulse"><div class="r"></div></div>',t:'Edite',d:'Segure um hábito para mudar o nome.'},
-    {v:'<div class="vis v-rest"><i></i><i></i><i></i><i></i><i></i><i class="z"></i><i class="z"></i></div>',t:'Descanse',d:'Ao editar, toque nos dias em que você não faz o hábito. Eles viram um pontinho e não precisam ser marcados.'},
+    {v:'<div class="vis v-rest"><i></i><i></i><i></i><i></i><i></i><i class="z"></i><i class="z"></i></div>',t:'Descanse',d:'Ao editar, toque nos dias em que você não faz o hábito. Eles ficam cinza e não precisam ser marcados.'},
     {v:'',t:'Como podemos te chamar?',d:'',name:true}
   ];
   function applyName(){var n='';try{n=localStorage.getItem('ofensiva:name')||''}catch(e){}who.textContent=n}
@@ -491,7 +583,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
   function nextCard(){if(oi<CARDS.length-1){oi++;showCard()}else endOnb(true)}
   function showCard(){
     var c=CARDS[oi];
-    stage.innerHTML='<div class="card'+(c.name?' plain':'')+'">'+(c.name?'':'<button class="skip" id="skip">Pular</button>')+c.v+'<h3></h3>'+(c.d?'<p></p>':'')+(c.e?'<p class="e"></p>':'')+(c.name?'<input id="nm" maxlength="20" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="Seu nome">':'')+'<div class="ft"><div class="pg" id="pg"></div><button class="nx" id="nx" aria-label="Avançar">'+ARROW+'</button></div></div>';
+    stage.innerHTML='<div class="card'+(c.name?' plain':'')+'">'+(c.name?'':'<button class="skip" id="skip">Pular</button>')+c.v+'<h3></h3>'+(c.d?'<p></p>':'')+(c.e?'<p class="e"></p>':'')+(c.name?'<input id="nm" maxlength="20" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="Seu nome"><div class="agree" id="agree"><label><input type="checkbox" id="t1"><span>Li e concordo com os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a></span></label><label><input type="checkbox" id="t2"><span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label></div>':'')+'<div class="ft"><div class="pg" id="pg"></div><button class="nx" id="nx" aria-label="Avançar">'+ARROW+'</button></div></div>';
     pgEl=document.getElementById('pg');document.getElementById('nx').onclick=nextCard;
     stage.querySelector('h3').textContent=c.t;
     if(c.d)stage.querySelector('p').textContent=c.d;
@@ -499,16 +591,20 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
     pgEl.innerHTML=CARDS.map(function(_,i){return '<i'+(i===oi?' class="on"':'')+'></i>'}).join('');
     var sk=document.getElementById('skip');if(sk)sk.onclick=function(){oi=CARDS.length-1;showCard()};
     if(c.name){
+      var nxb=document.getElementById('nx');nxb.classList.add('off');
+      ['t1','t2'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){nxb.classList.toggle('off',!termsOk())})});
       var nm=document.getElementById('nm');
       nm.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();endOnb(true)}});
       setTimeout(function(){nm.focus()},350);
     }
   }
+  function termsOk(){var a=document.getElementById('t1'),b=document.getElementById('t2');return !!(a&&b&&a.checked&&b.checked)}
   function endOnb(withName){
-    if(withName){var nm=document.getElementById('nm');var v=nm?nm.value.trim():'';if(v){try{localStorage.setItem('ofensiva:name',v)}catch(e){}}}
+    if(withName&&!termsOk()){nope(document.getElementById('agree'));return}
+    if(withName){try{localStorage.setItem('ofensiva:terms',String(Date.now()))}catch(e){}var nm=document.getElementById('nm');var v=nm?nm.value.trim():'';if(v){try{localStorage.setItem('ofensiva:name',v)}catch(e){}}}
     try{localStorage.setItem('ofensiva:onb','1')}catch(e){}
     var a=document.activeElement;if(a&&a.blur)a.blur();
-    onb.classList.remove('open');applyName();
+    onb.classList.remove('open');applyName();syncProfile();
   }
   applyName();
   var seen=false;try{seen=!!localStorage.getItem('ofensiva:onb')}catch(e){}
@@ -529,6 +625,10 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
       var full=(md.full_name||md.name||'').trim().split(' ')[0];
       if(!nm&&full){try{localStorage.setItem('ofensiva:name',full)}catch(e){}applyName()}
       if(login.classList.contains('open'))enter();
+      if(syncedFor!==session.user.id){syncedFor=session.user.id;syncProfile()}
+    }else{
+      syncedFor=null;myCode='';setReq(0);
+      try{localStorage.removeItem('ofensiva:code')}catch(e){}
     }
     renderAcct();
   }
@@ -552,6 +652,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
     an.textContent=nm||'Sem nome';
     as.textContent=u?(u.email||'Conta conectada'):'Modo convidado';
     gin.hidden=!!u;
+    document.getElementById('myid').hidden=!(u&&myCode);document.getElementById('idv').textContent='#'+myCode;
     var nx=nextChange(),locked=nm&&nx&&Date.now()<nx;
     ren.hidden=!!locked;ren.textContent=nm?'Alterar nome':'Definir nome';
     if(!document.getElementById('rbox').classList.contains('on'))note.textContent=locked?'Você poderá alterar o nome de novo em '+dmy(nx):'';
@@ -576,7 +677,7 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
       applyName();
     }
     renderAcct();
-    if(v!==cur){var n=document.getElementById('rnote');n.textContent=cur?'Nome alterado. Próxima alteração em '+dmy(nextChange()):'Nome salvo'}
+    if(v!==cur){syncProfile();var n=document.getElementById('rnote');n.textContent=cur?'Nome alterado. Próxima alteração em '+dmy(nextChange()):'Nome salvo'}
   }
   document.getElementById('ren').addEventListener('click',openRename);
   document.getElementById('rsv').addEventListener('click',saveRename);
@@ -608,6 +709,94 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
     if(sb)sb.auth.signOut();
     onSession(null);openLogin();
   });
+  /* ===== amigos ===== */
+  var myCode='',syncedFor=null;
+  try{myCode=localStorage.getItem('ofensiva:code')||''}catch(e){}
+  var fr=document.getElementById('friends'),fcode=document.getElementById('fcode'),fmsg=document.getElementById('fmsg'),fbody=document.getElementById('fbody'),fbox=document.getElementById('fbox'),fadd=document.getElementById('fadd');
+  var ICO_OK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',ICO_X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  function avatarOf(){var md=(session&&session.user&&session.user.user_metadata)||{},p=md.avatar_url||md.picture||'';return /^https:\/\//.test(p)?p:null}
+  function setReq(n){['tg','face'].forEach(function(id){document.getElementById(id).classList.toggle('badge',n>0)})}
+  function syncProfile(){
+    if(!sb||!session)return;
+    sb.rpc('ensure_profile',{p_name:getName(),p_avatar:avatarOf()}).then(function(r){
+      var row=r.data&&(Array.isArray(r.data)?r.data[0]:r.data);
+      if(!r.error&&row&&row.r_code){myCode=row.r_code;try{localStorage.setItem('ofensiva:code',myCode)}catch(e){}renderAcct()}
+    });
+    fetchFriends(function(rows){setReq(rows.filter(function(f){return f.f_dir==='in'}).length)});
+  }
+  function fetchFriends(cb){
+    if(!sb||!session)return;
+    sb.rpc('list_friends').then(function(r){cb(r.error?null:(r.data||[]))});
+  }
+  function fm(t){fmsg.textContent=t}
+  function mkAv(url,name){
+    var a=document.createElement('div');a.className='fav';
+    function init(){a.innerHTML='';a.textContent=(name||'?').charAt(0).toUpperCase()}
+    if(url&&/^https:\/\//.test(url)){var im=new Image();im.alt='';im.referrerPolicy='no-referrer';im.onerror=init;im.src=url;a.appendChild(im)}else init();
+    return a;
+  }
+  function mkBtn(cls,svg,label,fn){var b=document.createElement('button');b.type='button';b.className='ib sm '+cls;b.setAttribute('aria-label',label);b.innerHTML=svg;b.addEventListener('click',fn);return b}
+  function frow(f){
+    var r=document.createElement('div');r.className='frow';
+    r.appendChild(mkAv(f.f_avatar,f.f_name));
+    var n=document.createElement('div');n.className='fn';n.textContent=f.f_name||'Sem nome';r.appendChild(n);
+    if(f.f_dir==='in'){
+      r.appendChild(mkBtn('ok',ICO_OK,'Aceitar',function(){respond(f.f_id,true)}));
+      r.appendChild(mkBtn('ghost',ICO_X,'Recusar',function(){respond(f.f_id,false)}));
+    }else if(f.f_dir==='out'){
+      var t=document.createElement('span');t.className='ftag';t.textContent='Pendente';r.appendChild(t);
+      r.appendChild(mkBtn('ghost',ICO_X,'Cancelar',function(){removeF(f.f_id)}));
+    }
+    return r;
+  }
+  function sec(title,items){
+    if(!items.length)return;
+    var h=document.createElement('div');h.className='fs';h.textContent=title;fbody.appendChild(h);
+    items.forEach(function(f){fbody.appendChild(frow(f))});
+  }
+  function renderFriends(rows){
+    fbody.innerHTML='';
+    if(rows===null){var e=document.createElement('p');e.className='fhint';e.textContent='não foi possível carregar. tente de novo.';fbody.appendChild(e);return}
+    var inr=rows.filter(function(f){return f.f_dir==='in'}),out=rows.filter(function(f){return f.f_dir==='out'}),fl=rows.filter(function(f){return f.f_dir==='friend'});
+    setReq(inr.length);
+    if(!rows.length){var h=document.createElement('p');h.className='fhint';h.innerHTML='nenhum amigo ainda.<br>toque no + e digite o ID de quem você quer adicionar.';fbody.appendChild(h);return}
+    sec('SOLICITAÇÕES',inr);sec('ENVIADAS',out);sec('SEUS AMIGOS',fl);
+  }
+  function loadFriends(){fetchFriends(renderFriends)}
+  function respond(id,acc){sb.rpc('respond_friend_request',{p_id:id,p_accept:acc}).then(loadFriends)}
+  function removeF(id){sb.rpc('remove_friend',{p_id:id}).then(loadFriends)}
+  function openFriends(){
+    if(!sb||!session)return;
+    fm('');fbox.classList.remove('on');fadd.classList.remove('on');
+    fr.classList.add('open');loadFriends();
+  }
+  var FMSG={sent:'Solicitação enviada',accepted:'Vocês agora são amigos',not_found:'ID não encontrado',self:'Esse é o seu próprio ID',already_friends:'Vocês já são amigos',already_sent:'Solicitação já enviada',no_profile:'Tente de novo em instantes'};
+  function sendReq(){
+    var v=fcode.value.replace(/\D/g,'');
+    if(v.length<7){fm('Digite o ID completo, com 7 números');return}
+    fm('Enviando...');
+    sb.rpc('send_friend_request',{p_code:v}).then(function(r){
+      if(r.error){fm('Não foi possível enviar');return}
+      fm(FMSG[r.data]||'Não foi possível enviar');
+      if(r.data==='sent'||r.data==='accepted'){fcode.value='';loadFriends()}
+    });
+  }
+  fadd.addEventListener('click',function(){
+    var on=!fbox.classList.contains('on');
+    fbox.classList.toggle('on',on);fadd.classList.toggle('on',on);fm('');
+    if(on)setTimeout(function(){fcode.focus()},250);else fcode.blur();
+  });
+  document.getElementById('fx').addEventListener('click',function(){fcode.blur();fr.classList.remove('open')});
+  document.getElementById('fsend').addEventListener('click',sendReq);
+  fcode.addEventListener('input',function(){fcode.value=fcode.value.replace(/\D/g,'').slice(0,7)});
+  fcode.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendReq()}});
+  document.getElementById('idb').addEventListener('click',function(){
+    var v='#'+myCode,l=document.getElementById('idv');
+    function ok(){l.textContent='COPIADO';setTimeout(function(){l.textContent=v},1500)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok,function(){});
+  });
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)syncProfile()});
+
   var guest=false;try{guest=localStorage.getItem('ofensiva:guest')==='1'}catch(e){}
   if(sb){
     sb.auth.onAuthStateChange(function(ev,sess){onSession(sess)});
