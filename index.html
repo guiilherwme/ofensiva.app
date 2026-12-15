@@ -723,7 +723,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       if(login.classList.contains('open'))enter();
       if(syncedFor!==session.user.id){syncedFor=session.user.id;syncProfile()}
     }else{
-      syncedFor=null;myCode='';setReq(0);rankOn=false;
+      syncedFor=null;myCode='';setReq(0);rankOn=false;leavePresence();
       try{localStorage.removeItem('ofensiva:code')}catch(e){}
     }
     renderAcct();
@@ -851,7 +851,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
         renderAcct();
       }
     });
-    refreshRank();
+    joinPresence();refreshRank();
     fetchFriends(function(rows){setReq(rows.filter(function(f){return f.f_dir==='in'}).length)});
   }
   function fetchFriends(cb){
@@ -1095,6 +1095,22 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       ft.appendChild(lv);box.appendChild(ft);
     });
   }
+
+  /* ===== presença online (aparece no painel admin; não grava nada no banco) ===== */
+  var presCh=null;
+  function joinPresence(){
+    if(!sb||!session)return;
+    try{
+      if(presCh){if(!document.hidden)presCh.track({at:Date.now()});return}
+      presCh=sb.channel('ofensiva-online',{config:{presence:{key:session.user.id}}});
+      presCh.subscribe(function(st){if(st==='SUBSCRIBED'&&!document.hidden)presCh.track({at:Date.now()})});
+    }catch(e){presCh=null}
+  }
+  function leavePresence(){try{if(presCh&&sb)sb.removeChannel(presCh)}catch(e){}presCh=null}
+  document.addEventListener('visibilitychange',function(){
+    if(!presCh)return;
+    try{if(document.hidden)presCh.untrack();else presCh.track({at:Date.now()})}catch(e){}
+  });
 
   var guest=false;try{guest=localStorage.getItem('ofensiva:guest')==='1'}catch(e){}
   if(sb){
