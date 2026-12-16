@@ -692,7 +692,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     if(md.ofensiva_name){ls('ofensiva:name',md.ofensiva_name);applyName()}
     if(md.ofensiva_terms){
       ls('ofensiva:terms',String(md.ofensiva_terms));ls('ofensiva:onb','1');ls('ofensiva:onbowner',uid);
-      seen=true;onb.classList.remove('open');
+      if(location.search.indexOf('intro')<0){seen=true;onb.classList.remove('open')}
     }else if(lg('ofensiva:terms','')&&(!owner||owner===uid)){
       ls('ofensiva:onbowner',uid);saveMeta({ofensiva_terms:Number(lg('ofensiva:terms',''))});
     }else if(owner&&owner!==uid){seen=false}
