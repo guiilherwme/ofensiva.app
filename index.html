@@ -367,8 +367,9 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     </div>
     <div class="acts" id="acts"><button id="ren">Alterar nome</button><button id="gin" hidden>Entrar ou criar conta</button><button class="lnk" id="out" hidden>Sair da conta</button></div>
     <div class="note" id="rnote"></div>
+    <div class="note" id="cnote"></div>
   </div>
-  <div class="beta"><b>BETA</b><span>O Ofensiva está em fase de testes. Podem ocorrer erros e mudanças. Seus hábitos ficam salvos só neste aparelho.</span></div>
+  <div class="beta"><b>BETA</b><span>O Ofensiva está em fase de testes. Podem ocorrer erros e mudanças. Com uma conta, seus hábitos têm backup na nuvem. Sem conta, ficam só neste aparelho.</span></div>
   <div class="apoio" id="apoio">
     <div class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span>Doe um café</span></div>
     <div class="at">O Ofensiva é gratuito. Estamos juntando para registrar um domínio próprio para o app, e cada café ajuda a chegar lá.</div>
@@ -403,7 +404,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
   var session=null;
   var KEY='ofensiva:v1', habits=[];
   try{habits=JSON.parse(localStorage.getItem(KEY)||'[]')||[]}catch(e){habits=[]}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(habits))}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(habits))}catch(e){}cloudDirty()}
   function pad(n){return n<10?'0'+n:''+n}
   function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
   function week(){
@@ -571,7 +572,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       row.classList.remove('drag');
       if(moved&&dx>110){
         var id=row.dataset.id,r=row;r.classList.add('gone');
-        habits=habits.filter(function(h){return h.id!==id});save();
+        tomb(id);habits=habits.filter(function(h){return h.id!==id});save();
         setTimeout(render,260);
       }else{row.style.transform='';row.style.opacity=''}
       if(moved)setTimeout(function(){moved=false},0);
@@ -665,7 +666,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
   document.getElementById('hback').addEventListener('click',function(){help.classList.remove('open')});
   var qrb=document.getElementById('qrb'),qrw=document.querySelector('.apoio .qr');
   qrb.addEventListener('click',function(){var on=!qrw.classList.contains('on');qrw.classList.toggle('on',on);qrb.setAttribute('aria-expanded',on);qrb.textContent=on?'OCULTAR QR':'QR CODE'});
-  document.getElementById('gear').addEventListener('click',function(){closeRename();renderAcct();help.classList.add('open');playMeta()});
+  document.getElementById('gear').addEventListener('click',function(){closeRename();renderAcct();renderCloud();help.classList.add('open');playMeta()});
   help.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.legal a, .acct, .apoio, .htop'))return;help.classList.remove('open')});
     /* boas-vindas */
   var who=document.getElementById('who'),onb=document.getElementById('onb'),stage=document.getElementById('stage'),pgEl=document.getElementById('pg'),oi=0;
@@ -728,7 +729,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       var full=(md.full_name||md.name||'').trim().split(' ')[0];
       if(!nm&&full&&!badName(full)){try{localStorage.setItem('ofensiva:name',full)}catch(e){}applyName()}
       if(login.classList.contains('open'))enter();
-      if(syncedFor!==session.user.id){syncedFor=session.user.id;syncProfile()}
+      if(syncedFor!==session.user.id){syncedFor=session.user.id;syncProfile();cloudSync()}
     }else{
       syncedFor=null;myCode='';setReq(0);rankOn=false;leavePresence();
       try{localStorage.removeItem('ofensiva:code')}catch(e){}
@@ -811,8 +812,8 @@ body #help .beta{margin-top:16px;font-size:10.5px}
   outB.addEventListener('click',function(e){
     e.stopPropagation();help.classList.remove('open');
     try{localStorage.removeItem('ofensiva:guest')}catch(_){}
-    if(sb)sb.auth.signOut();
-    onSession(null);openLogin();
+    var done=function(){if(sb)sb.auth.signOut();onSession(null);openLogin()};
+    cloudFlush().then(done,done);
   });
   /* ===== filtro de nomes (sexual / racista) ===== */
   /*NB-START*/
@@ -1118,6 +1119,153 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     if(!presCh)return;
     try{if(document.hidden)presCh.untrack();else presCh.track({at:Date.now()})}catch(e){}
   });
+
+  /* ===== backup na nuvem: os hábitos ficam também na conta do usuário ===== */
+  var LS_OWNER='ofensiva:owner',LS_DEL='ofensiva:deleted',LS_RTS='ofensiva:cloudts',LS_DIRTY='ofensiva:dirty',LS_OK='ofensiva:cloudok';
+  var cl={t:null,busy:false,again:false,err:false,ver:0,loops:0,retry:null};
+  function lg(k,d){try{var v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}}
+  function ls(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function getDel(){try{var o=JSON.parse(lg(LS_DEL,'{}'));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return {}}}
+  function tomb(id){var d=getDel();d[id]=Date.now();ls(LS_DEL,JSON.stringify(d))}
+  function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(habits))}catch(e){}}
+  function canon(o){
+    if(Array.isArray(o))return '['+o.map(canon).join(',')+']';
+    if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+canon(o[k])}).join(',')+'}';
+    return JSON.stringify(o);
+  }
+  function cp(o){return JSON.parse(JSON.stringify(o))}
+  /* cópia de segurança local antes de qualquer troca dos dados do aparelho */
+  function backupLocal(why){
+    if(!habits.length)return;
+    ls('ofensiva:bak:'+Date.now(),JSON.stringify({why:why,habits:habits,deleted:getDel()}));
+    try{
+      var ks=[],i,k;for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf('ofensiva:bak:')===0)ks.push(k)}
+      ks.sort();while(ks.length>5)localStorage.removeItem(ks.shift());
+    }catch(e){}
+  }
+  /* junta dois conjuntos sem perder nada: une hábitos e dias marcados; só some o que foi apagado de propósito */
+  function merge(aH,aD,bH,bD){
+    var del={},k;
+    for(k in aD)del[k]=aD[k];
+    for(k in bD)del[k]=Math.max(del[k]||0,bD[k]);
+    var out=[],idx={};
+    function add(h){
+      if(!h||!h.id||del[h.id])return;
+      if(idx[h.id]==null){idx[h.id]=out.length;out.push(cp(h));return}
+      var m=out[idx[h.id]],d;
+      m.days=m.days||{};
+      for(d in (h.days||{}))if(!m.days[d])m.days[d]=h.days[d];
+      if(h.created&&(!m.created||h.created<m.created))m.created=h.created;
+    }
+    aH.forEach(add);bH.forEach(add);
+    return {habits:out,deleted:del};
+  }
+  function cloudDirty(){
+    if(!cl)return;
+    cl.ver++;ls(LS_DIRTY,'1');renderCloud();
+    if(session&&sb){clearTimeout(cl.t);cl.t=setTimeout(cloudSync,2500)}
+  }
+  function agoTxt(t){
+    var s=Math.max(0,(Date.now()-t)/1000);
+    if(s<60)return 'agora';if(s<3600)return 'há '+Math.floor(s/60)+' min';
+    if(s<86400)return 'há '+Math.floor(s/3600)+' h';return 'há '+Math.floor(s/86400)+' d';
+  }
+  function renderCloud(){
+    var n=document.getElementById('cnote');if(!n)return;
+    if(!session){n.textContent='Sem conta: seus hábitos ficam só neste aparelho. Entre com uma conta para ter backup na nuvem.';return}
+    if(cl.err)n.textContent='Backup na nuvem: não foi possível salvar agora. Seus hábitos estão salvos neste aparelho e vamos tentar de novo.';
+    else if(lg(LS_DIRTY,'')==='1')n.textContent='Backup na nuvem: salvando...';
+    else{var t=parseInt(lg(LS_OK,'0'),10)||0;n.textContent=t?'Backup na nuvem ativo · salvo '+agoTxt(t):'Backup na nuvem: conectando...'}
+  }
+  function applyView(){render()}
+  function setLocal(h,d,rts){
+    habits=h;saveLocal();ls(LS_DEL,JSON.stringify(d));
+    if(rts!=null)ls(LS_RTS,String(rts));
+    applyView();
+  }
+  function markOk(){ls(LS_OK,String(Date.now()));cl.err=false;cl.loops=0}
+  function clearDirtyIf(ver){if(ver===cl.ver)ls(LS_DIRTY,'');else{cl.again=true}}
+  function pushUpdate(uid,expected){
+    var ver=cl.ver,ts=Math.max(Date.now(),expected+1);
+    return sb.from('user_data').update({habits:habits,deleted:getDel(),client_ts:ts}).eq('user_id',uid).eq('client_ts',expected).select('client_ts').then(function(r){
+      if(r.error)throw r.error;
+      if(!r.data||!r.data.length){cl.again=true;return}   /* outro aparelho gravou no meio: puxa e combina de novo */
+      ls(LS_RTS,String(ts));clearDirtyIf(ver);markOk();
+    });
+  }
+  function pushNew(uid){
+    var ver=cl.ver,ts=Date.now();
+    return sb.from('user_data').insert({user_id:uid,habits:habits,deleted:getDel(),client_ts:ts}).then(function(r){
+      if(r.error){if(r.error.code==='23505'){cl.again=true;return}throw r.error}
+      ls(LS_RTS,String(ts));clearDirtyIf(ver);markOk();
+    });
+  }
+  function waitEdit(){
+    if(!editing)return false;
+    clearTimeout(cl.retry);cl.retry=setTimeout(cloudSync,3000);return true;
+  }
+  function doSync(){
+    var uid=session.user.id;
+    return sb.from('user_data').select('habits,deleted,client_ts').eq('user_id',uid).maybeSingle().then(function(r){
+      if(r.error)throw r.error;
+      var row=r.data,owner=lg(LS_OWNER,''),dirty=lg(LS_DIRTY,'')==='1',last=parseInt(lg(LS_RTS,'0'),10)||0;
+      /* aparelho usado antes por outra conta: guarda os dados dela à parte e começa limpo para esta */
+      if(owner&&owner!==uid){
+        if(waitEdit())return;
+        ls('ofensiva:stash:'+owner,JSON.stringify({habits:habits,deleted:getDel()}));
+        ls(LS_RTS,'0');ls(LS_DIRTY,'');ls(LS_OWNER,'');
+        setLocal([],{},0);owner='';dirty=false;last=0;
+      }
+      if(!row){
+        ls(LS_OWNER,uid);
+        if(!habits.length&&!Object.keys(getDel()).length){markOk();return}
+        return pushNew(uid);
+      }
+      var rem=Array.isArray(row.habits)?row.habits:[],remDel=(row.deleted&&typeof row.deleted==='object')?row.deleted:{},rts=Number(row.client_ts)||0,m;
+      if(owner!==uid){   /* primeira vez desta conta neste aparelho: nunca perde nada de nenhum lado */
+        if(waitEdit())return;
+        ls(LS_OWNER,uid);
+        if(!habits.length){
+          setLocal(cp(rem),remDel,rts);ls(LS_DIRTY,'');markOk();
+          if(rem.length)toast('Hábitos restaurados da sua conta');
+          return;
+        }
+        if(canon(habits)===canon(rem)){ls(LS_RTS,String(rts));ls(LS_DIRTY,'');markOk();return}
+        backupLocal('antes de combinar com a conta');
+        m=merge(habits,getDel(),rem,remDel);setLocal(m.habits,m.deleted);
+        toast('Hábitos combinados com os da sua conta');
+        return pushUpdate(uid,rts);
+      }
+      if(rts!==last){   /* outro aparelho gravou depois da última vez que sincronizamos */
+        if(waitEdit())return;
+        if(!dirty){backupLocal('antes de atualizar da conta');setLocal(cp(rem),remDel,rts);markOk();return}
+        backupLocal('antes de combinar');
+        m=merge(habits,getDel(),rem,remDel);setLocal(m.habits,m.deleted);
+        return pushUpdate(uid,rts);
+      }
+      if(dirty)return pushUpdate(uid,rts);
+      markOk();
+    });
+  }
+  function cloudSync(){
+    if(!sb||!session)return Promise.resolve();
+    if(cl.busy){cl.again=true;return Promise.resolve()}
+    cl.busy=true;
+    return doSync().catch(function(){cl.err=true;clearTimeout(cl.t);cl.t=setTimeout(cloudSync,15000)}).then(function(){
+      cl.busy=false;renderCloud();
+      if(cl.again&&cl.loops<5){cl.again=false;cl.loops++;clearTimeout(cl.t);cl.t=setTimeout(cloudSync,400)}
+      else cl.again=false;
+    });
+  }
+  /* antes de sair da conta, tenta enviar o que ainda não subiu (no máximo 2,5 s) */
+  function cloudFlush(){
+    if(!sb||!session||lg(LS_DIRTY,'')!=='1')return Promise.resolve();
+    return Promise.race([cloudSync(),new Promise(function(res){setTimeout(res,2500)})]);
+  }
+  document.addEventListener('visibilitychange',function(){cloudSync()});
+  window.addEventListener('pagehide',function(){if(lg(LS_DIRTY,'')==='1')cloudSync()});
+  window.addEventListener('online',function(){cloudSync()});
+  setInterval(function(){if(!document.hidden)cloudSync()},90000);
 
   var guest=false;try{guest=localStorage.getItem('ofensiva:guest')==='1'}catch(e){}
   if(sb){
