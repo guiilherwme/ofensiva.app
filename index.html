@@ -285,6 +285,16 @@ body #help .beta{margin-top:16px;font-size:10.5px}
 .acct .myid button{background:none;border:0;padding:8px 0;color:#fff;font:inherit;font-size:16px;font-weight:700;letter-spacing:.14em;cursor:pointer;display:flex;align-items:center;gap:10px}
 .acct .myid svg{width:16px;height:16px;flex:none}
 #tg,#face{position:relative}
+.fav img{width:100%;height:100%;object-fit:cover;display:block}
+#pf{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+#pf.open{display:flex}
+#pf .pfc{width:100%;max-width:360px;margin:auto;padding:32px 24px 24px;border-radius:30px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,#2a2a2d,#161618);text-align:center}
+#pfbox{display:flex;flex-direction:column;align-items:center;gap:12px}
+#pf .fav{width:88px;height:88px;border-radius:50%;border:3px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:600}
+#pf h3{margin:0;font-size:22px;letter-spacing:.12em;overflow-wrap:anywhere}
+#pf p{margin:0;font-size:14px;letter-spacing:.08em;color:#b4afa5}
+#pf .pfl svg{width:96px;height:104px}
+#pf button{width:100%;height:52px;margin-top:24px;border:0;border-radius:26px;background:#fff;color:#000;font:inherit;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .badge::after{content:"";position:absolute;top:7px;right:7px;width:11px;height:11px;border-radius:50%;background:var(--fire);border:2px solid #101011}
 #friends{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.98);display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(34px + env(safe-area-inset-top,0px)) 26px 60px}
 #friends.open{display:flex}
@@ -353,6 +363,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
 <div id="onb" role="dialog" aria-label="Boas-vindas">
   <div class="stage" id="stage"></div>
 </div>
+<div id="pf" role="dialog" aria-label="Perfil do amigo"><div class="pfc"><div id="pfbox"></div><button id="pfx" type="button">Fechar</button></div></div>
 <div id="toast"></div>
 <div id="help" role="dialog" aria-label="Configurações">
   <div class="htop"><button id="hback" type="button" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span>CONFIGURAÇÕES</span></div>
@@ -902,6 +913,11 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     var r=document.createElement('div');r.className='frow';
     r.appendChild(mkAv(f.f_avatar,f.f_name));
     var n=document.createElement('div');n.className='fn';n.textContent=f.f_name||'Sem nome';r.appendChild(n);
+    if(f.f_dir==='friend'){
+      r.style.cursor='pointer';r.tabIndex=0;r.setAttribute('role','button');
+      r.addEventListener('click',function(){openProfile(f)});
+      r.addEventListener('keydown',function(e){if(e.key==='Enter')openProfile(f)});
+    }
     if(f.f_dir==='in'){
       r.appendChild(mkBtn('ok',ICO_OK,'Aceitar',function(){respond(f.f_id,true)}));
       r.appendChild(mkBtn('ghost',ICO_X,'Recusar',function(){respond(f.f_id,false)}));
@@ -911,6 +927,26 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     }
     return r;
   }
+  function openProfile(f){
+    var pf=document.getElementById('pf'),box=document.getElementById('pfbox');
+    function draw(name,av,st,count){
+      box.innerHTML='';box.appendChild(mkAv(av,name));
+      box.appendChild(el('h3',null,name||'Sem nome'));
+      if(st===null){box.appendChild(el('p',null,count));return}
+      var fl=el('div','pfl');fl.innerHTML=rflame(st,'pf');box.appendChild(fl);
+      box.appendChild(el('p',null,'Ofensiva atual: '+st+(st===1?' dia':' dias')));
+      box.appendChild(el('p',null,count+(count===1?' hábito':' hábitos')));
+    }
+    draw(f.f_name,f.f_avatar,null,'Carregando...');pf.classList.add('open');
+    var t=pf.dataset.u=f.f_user;
+    sb.rpc('friend_profile',{p_user:t}).then(function(r){
+      if(pf.dataset.u!==t)return;
+      var u=r.data&&r.data[0];
+      if(r.error||!u){draw(f.f_name,f.f_avatar,null,'Não foi possível carregar.');return}
+      draw(u.r_name,u.r_avatar,Number(u.r_streak)||0,Number(u.r_count)||0);
+    });
+  }
+  document.getElementById('pfx').addEventListener('click',function(){document.getElementById('pf').classList.remove('open')});
   function sec(title,items){
     if(!items.length)return;
     var h=document.createElement('div');h.className='fs';h.textContent=title;fbody.appendChild(h);
