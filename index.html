@@ -87,17 +87,15 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 #who:empty{display:none}
 #onb{position:fixed;inset:0;z-index:9;background:#000;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #onb.open{display:flex}
-#onb .stage{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 24px}
-.card{position:relative;animation:cin .45s cubic-bezier(.2,.8,.2,1) both;padding:32px 28px 34px;border-radius:30px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,#2a2a2d,#161618);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.7)}
+#onb .stage{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;width:100%;max-width:400px;margin:0 auto;padding:12px 20px 20px}
+#onb .obar{flex:none;height:44px;display:flex;justify-content:flex-end;align-items:center}
+.card{position:relative;animation:cin .45s cubic-bezier(.2,.8,.2,1) both;flex:none;margin:auto 0;height:440px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 24px;border-radius:30px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(160deg,#2a2a2d,#161618);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.7)}
 @keyframes cin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
-.card .skip{position:absolute;top:18px;right:20px;background:none;border:0;padding:8px;color:#6b665c;font:inherit;font-size:11px;font-weight:500;letter-spacing:.22em;cursor:pointer}
-.card.plain{background:none;border:0;box-shadow:none;padding:0 6px}
-.card.plain h3{font-size:30px;line-height:1.25;margin:0}
-.card.plain input{margin-top:42px}
-.card h3{margin:0 0 14px;font-size:22px;font-weight:700;letter-spacing:.12em;line-height:1.2}
-.card p{margin:0 0 10px;font-size:14px;font-weight:500;letter-spacing:.05em;line-height:1.75;color:#b4afa5}
-.card p.e{color:#7d786e;margin:0}
-.vis{height:56px;margin-bottom:26px;display:flex;align-items:center}
+.card.form{height:auto;min-height:440px}
+#onb .skip{margin-left:auto;position:static;background:none;border:0;padding:12px 4px;color:#7d786e;font:inherit;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.card h3{margin:0 0 14px;font-size:22px;font-weight:700;letter-spacing:.12em;line-height:1.25}
+.card p{margin:0;max-width:30ch;font-size:14px;font-weight:500;letter-spacing:.05em;line-height:1.7;color:#b4afa5}
+.vis{flex:none;width:100%;height:96px;margin-bottom:28px;display:flex;align-items:center;justify-content:center}
 .vis .r{width:40px;height:40px;border:3px solid #fff;border-radius:50%;position:relative}
 .v-pulse .r::after{content:"";position:absolute;inset:-3px;border:3px solid #fff;border-radius:50%;animation:pl 1.8s ease-out infinite}
 @keyframes pl{from{transform:scale(1);opacity:.8}to{transform:scale(2);opacity:0}}
@@ -114,19 +112,20 @@ h1{margin:0;font-weight:700;font-size:29px;letter-spacing:.14em;line-height:1}
 .v-slide .r{animation:sl 2.2s ease-in-out infinite}
 @keyframes sl{0%{transform:translateX(0);opacity:1}70%,100%{transform:translateX(96px);opacity:0}}
 .v-flame .flame{width:44px;height:48px}
-.agree{margin-top:34px;display:flex;flex-direction:column;gap:18px}
+.agree{width:100%;text-align:left;margin-top:28px;display:flex;flex-direction:column;gap:18px}
 .agree label{display:flex;align-items:flex-start;gap:14px;font-size:12px;font-weight:500;letter-spacing:.05em;line-height:1.55;color:#b4afa5;text-transform:none;cursor:pointer}
 .card .agree input{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;padding:0;border:3px solid #fff;border-radius:50%;background:transparent;transition:background .2s}
 .card .agree input:checked{background:#fff}
 .agree a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 #onb .nx.off{opacity:.3}
-.card input{width:100%;margin-top:26px;background:none;border:0;border-bottom:3px solid #fff;border-radius:0;color:#fff;font:inherit;font-size:24px;font-weight:600;letter-spacing:.1em;padding:8px 0;outline:none;text-transform:uppercase}
-#onb .pg{display:flex;gap:9px}
-#onb .pg i{width:9px;height:9px;border:2px solid #fff;border-radius:50%;transition:background .3s}
+.card input{width:100%;margin-top:10px;background:none;border:0;border-bottom:3px solid #fff;border-radius:0;color:#fff;font:inherit;font-size:24px;font-weight:600;letter-spacing:.1em;padding:8px 0;text-align:center;outline:none;text-transform:uppercase}
+#onb .pg{display:flex;justify-content:center;gap:9px}
+#onb .pg i{width:8px;height:8px;border:2px solid #fff;border-radius:50%;transition:background .3s}
 #onb .pg i.on{background:#fff}
-#onb .nx{background:none;border:0;padding:8px;margin:-8px;display:flex;cursor:pointer;transition:transform .2s}
-#onb .nx:active{transform:translateX(4px)}
-.ft{display:flex;align-items:center;justify-content:space-between;margin-top:34px}
+#onb .nx{width:100%;height:52px;border:0;border-radius:26px;background:#fff;color:#000;font:inherit;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:transform .15s,opacity .2s}
+#onb .nx:active{transform:scale(.97)}
+#onb .nx.off{opacity:.3}
+.ft{flex:none;display:flex;flex-direction:column;gap:20px;padding-top:20px}
 #dock{position:fixed;left:22px;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:3;height:52px;width:52px;border-radius:26px;background:#101011;border:1px solid #34312c;box-sizing:border-box;display:flex;align-items:center;overflow:hidden;transition:width .4s cubic-bezier(.3,.9,.3,1);box-shadow:0 8px 26px rgba(0,0,0,.7)}
 #dock.open{width:208px}
 body #help{padding-bottom:96px;background:#000}
@@ -368,6 +367,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     <div class="acts" id="acts"><button id="ren">Alterar nome</button><button id="gin" hidden>Entrar ou criar conta</button><button class="lnk" id="out" hidden>Sair da conta</button></div>
     <div class="note" id="rnote"></div>
     <div class="note" id="cnote"></div>
+    <div class="acts"><button class="lnk" id="rst" type="button" hidden>Restaurar hábitos apagados</button></div>
   </div>
   <div class="beta"><b>BETA</b><span>O Ofensiva está em fase de testes. Podem ocorrer erros e mudanças. Com uma conta, seus hábitos têm backup na nuvem. Sem conta, ficam só neste aparelho.</span></div>
   <div class="apoio" id="apoio">
@@ -524,6 +524,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     if(!hb)return;
     hb.days=hb.days||{};
     if(hb.days[b.dataset.k])delete hb.days[b.dataset.k];else hb.days[b.dataset.k]=1;
+    hb.mt=hb.mt||{};hb.mt[b.dataset.k]=Date.now();
     b.classList.toggle('on');save();
     updateStreak();
     var on=!!hb.days[b.dataset.k];b.closest('.habit').querySelector('.flame').classList.toggle('lit',on);if(on)playFlame();
@@ -680,12 +681,29 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     {v:'<div class="vis v-rest"><i></i><i></i><i></i><i></i><i></i><i class="z"></i><i class="z"></i></div>',t:'Descanse',d:'Ao editar, toque nos dias em que você não faz o hábito. Eles ficam cinza e não precisam ser marcados.'},
     {v:'',t:'Como podemos te chamar?',d:'',name:true}
   ];
+  function meta(){return (session&&session.user&&session.user.user_metadata)||{}}
+  function saveMeta(o){
+    if(!sb||!session)return;
+    var md=meta(),k,diff=false;for(k in o)if(md[k]!==o[k])diff=true;
+    if(diff)sb.auth.updateUser({data:o}).then(function(){},function(){});
+  }
+  function restoreOnb(){
+    var md=meta(),uid=session.user.id,owner=lg('ofensiva:onbowner','');
+    if(md.ofensiva_name){ls('ofensiva:name',md.ofensiva_name);applyName()}
+    if(md.ofensiva_terms){
+      ls('ofensiva:terms',String(md.ofensiva_terms));ls('ofensiva:onb','1');ls('ofensiva:onbowner',uid);
+      seen=true;onb.classList.remove('open');
+    }else if(lg('ofensiva:terms','')&&(!owner||owner===uid)){
+      ls('ofensiva:onbowner',uid);saveMeta({ofensiva_terms:Number(lg('ofensiva:terms',''))});
+    }else if(owner&&owner!==uid){seen=false}
+  }
   function applyName(){var n='';try{n=localStorage.getItem('ofensiva:name')||''}catch(e){}who.textContent=n}
   var ARROW='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function nextCard(){if(oi<CARDS.length-1){oi++;showCard()}else endOnb(true)}
   function showCard(){
     var c=CARDS[oi];
-    stage.innerHTML='<div class="card'+(c.name?' plain':'')+'">'+(c.name?'':'<button class="skip" id="skip">Pular</button>')+c.v+'<h3></h3>'+(c.d?'<p></p>':'')+(c.e?'<p class="e"></p>':'')+(c.name?'<input id="nm" maxlength="20" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="Seu nome"><div class="nerr" id="nerr"></div><div class="agree" id="agree"><label><input type="checkbox" id="t1"><span>Li e concordo com os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a></span></label><label><input type="checkbox" id="t2"><span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label></div>':'')+'<div class="ft"><div class="pg" id="pg"></div><button class="nx" id="nx" aria-label="Avançar">'+ARROW+'</button></div></div>';
+    var last=oi===CARDS.length-1;
+    stage.innerHTML='<div class="obar">'+(last?'':'<button class="skip" id="skip" type="button">Pular</button>')+'</div><div class="card'+(c.name?' form':'')+'">'+c.v+'<h3></h3>'+(c.d?'<p></p>':'')+(c.name?'<input id="nm" maxlength="20" autocomplete="off" autocapitalize="characters" enterkeyhint="done" aria-label="Seu nome"><div class="nerr" id="nerr"></div><div class="agree" id="agree"><label><input type="checkbox" id="t1"><span>Li e concordo com os <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a></span></label><label><input type="checkbox" id="t2"><span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></span></label></div>':'')+'</div><div class="ft"><div class="pg" id="pg"></div><button class="nx" id="nx" type="button">'+(last?'Começar':'Avançar')+'</button></div>';
     pgEl=document.getElementById('pg');document.getElementById('nx').onclick=nextCard;
     stage.querySelector('h3').textContent=c.t;
     if(c.d)stage.querySelector('p').textContent=c.d;
@@ -698,14 +716,14 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       var nm=document.getElementById('nm');
       nm.addEventListener('input',function(){document.getElementById('nerr').textContent=''});
       nm.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();endOnb(true)}});
-      setTimeout(function(){nm.focus()},350);
+      var cur='';try{cur=localStorage.getItem('ofensiva:name')||''}catch(e){}nm.value=cur;
     }
   }
   function termsOk(){var a=document.getElementById('t1'),b=document.getElementById('t2');return !!(a&&b&&a.checked&&b.checked)}
   function endOnb(withName){
     if(withName&&!termsOk()){nope(document.getElementById('agree'));return}
     if(withName){var nm0=document.getElementById('nm'),v0=nm0?nm0.value.trim():'';if(v0&&badName(v0)){nope(nm0);document.getElementById('nerr').textContent='Esse nome não é permitido. Escolha outro.';return}}
-    if(withName){try{localStorage.setItem('ofensiva:terms',String(Date.now()))}catch(e){}var nm=document.getElementById('nm');var v=nm?nm.value.trim():'';if(v){try{localStorage.setItem('ofensiva:name',v)}catch(e){}}}
+    if(withName){ls('ofensiva:terms',String(Date.now()));if(session){ls('ofensiva:onbowner',session.user.id);saveMeta({ofensiva_terms:Date.now()})}else ls('ofensiva:onbowner','');var nm=document.getElementById('nm');var v=nm?nm.value.trim():'';if(v){try{localStorage.setItem('ofensiva:name',v)}catch(e){}}}
     try{localStorage.setItem('ofensiva:onb','1')}catch(e){}
     var a=document.activeElement;if(a&&a.blur)a.blur();
     onb.classList.remove('open');applyName();syncProfile();
@@ -724,6 +742,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
   function onSession(sess){
     session=sess||null;outB.hidden=!session;
     if(session){
+      restoreOnb();
       var md=session.user&&session.user.user_metadata||{},nm='';
       try{nm=localStorage.getItem('ofensiva:name')||''}catch(e){}
       var full=(md.full_name||md.name||'').trim().split(' ')[0];
@@ -856,6 +875,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
           try{if(row.r_name)localStorage.setItem('ofensiva:name',row.r_name);else localStorage.removeItem('ofensiva:name')}catch(e){}
           applyName();if(sent&&badName(sent))toast('Nome não permitido');
         }
+        if(row.r_name)saveMeta({ofensiva_name:row.r_name});
         renderAcct();
       }
     });
@@ -1154,7 +1174,13 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       if(idx[h.id]==null){idx[h.id]=out.length;out.push(cp(h));return}
       var m=out[idx[h.id]],d;
       m.days=m.days||{};
-      for(d in (h.days||{}))if(!m.days[d])m.days[d]=h.days[d];
+      var hd=h.days||{},hm=h.mt||{},all={};m.mt=m.mt||{};
+      for(d in hd)all[d]=1;for(d in hm)all[d]=1;
+      for(d in all){
+        var ta=m.mt[d]||0,tb=hm[d]||0;
+        if(tb>ta){if(hd[d])m.days[d]=hd[d];else delete m.days[d];m.mt[d]=tb}
+        else if(tb===ta&&hd[d])m.days[d]=hd[d];
+      }
       if(h.created&&(!m.created||h.created<m.created))m.created=h.created;
     }
     aH.forEach(add);bH.forEach(add);
@@ -1171,6 +1197,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     if(s<86400)return 'há '+Math.floor(s/3600)+' h';return 'há '+Math.floor(s/86400)+' d';
   }
   function renderCloud(){
+    var rb=document.getElementById('rst');if(rb)rb.hidden=!session;
     var n=document.getElementById('cnote');if(!n)return;
     if(!session){n.textContent='Sem conta: seus hábitos ficam só neste aparelho. Entre com uma conta para ter backup na nuvem.';return}
     if(cl.err)n.textContent='Backup na nuvem: não foi possível salvar agora. Seus hábitos estão salvos neste aparelho e vamos tentar de novo.';
@@ -1257,6 +1284,22 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       else cl.again=false;
     });
   }
+  /* traz de volta os hábitos que estão na cópia mais recente do histórico e não estão na lista */
+  document.getElementById('rst').addEventListener('click',function(){
+    if(!sb||!session)return;
+    sb.from('user_data_history').select('habits').order('saved_at',{ascending:false}).limit(60).then(function(r){
+      if(r.error){toast('Não foi possível restaurar agora');return}
+      var have={};habits.forEach(function(h){have[h.name]=1});
+      var rows=r.data||[],i,miss=[];
+      for(i=0;i<rows.length&&!miss.length;i++)miss=(rows[i].habits||[]).filter(function(h){return h&&h.name&&!have[h.name]});
+      miss=miss.slice(0,Math.max(0,50-habits.length));
+      if(!miss.length){toast('Nada para restaurar');return}
+      backupLocal('antes de restaurar');
+      /* id novo: o antigo está marcado como apagado */
+      miss.forEach(function(h,n){var c=cp(h);c.id='h'+Date.now().toString(36)+n;habits.push(c)});
+      save();render();toast('Hábitos restaurados');
+    });
+  });
   /* antes de sair da conta, tenta enviar o que ainda não subiu (no máximo 2,5 s) */
   function cloudFlush(){
     if(!sb||!session||lg(LS_DIRTY,'')!=='1')return Promise.resolve();
