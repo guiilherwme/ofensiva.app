@@ -750,7 +750,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       if(login.classList.contains('open'))enter();
       if(syncedFor!==session.user.id){syncedFor=session.user.id;syncProfile();cloudSync()}
     }else{
-      syncedFor=null;myCode='';setReq(0);rankOn=false;leavePresence();
+      syncedFor=null;myCode='';setReq([]);rankOn=false;leavePresence();
       try{localStorage.removeItem('ofensiva:code')}catch(e){}
     }
     renderAcct();
@@ -862,7 +862,9 @@ body #help .beta{margin-top:16px;font-size:10.5px}
   var fr=document.getElementById('friends'),fcode=document.getElementById('fcode'),fmsg=document.getElementById('fmsg'),fbody=document.getElementById('fbody'),fbox=document.getElementById('fbox'),fadd=document.getElementById('fadd');
   var ICO_OK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',ICO_X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   function avatarOf(){var md=(session&&session.user&&session.user.user_metadata)||{},p=md.avatar_url||md.picture||'';return /^https:\/\//.test(p)?p:null}
-  function setReq(n){['tg','face'].forEach(function(id){document.getElementById(id).classList.toggle('badge',n>0)})}
+  function unseen(key,rows){var seenIds=[];try{seenIds=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}return rows.some(function(f){return seenIds.indexOf(String(f.f_id))<0})}
+  function markSeen(key,rows){try{localStorage.setItem(key,JSON.stringify(rows.map(function(f){return String(f.f_id)})))}catch(e){}}
+  function setReq(rows){var on=unseen('ofensiva:seenreq',rows);['tg','face'].forEach(function(id){document.getElementById(id).classList.toggle('badge',on)})}
   function syncProfile(){
     if(!sb||!session)return;
     var sent=getName();
@@ -880,8 +882,10 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       }
     });
     joinPresence();refreshRank();
-    fetchFriends(function(rows){setReq(rows.filter(function(f){return f.f_dir==='in'}).length)});
+    checkReq();
   }
+  function checkReq(){fetchFriends(function(rows){if(rows)setReq(rows.filter(function(f){return f.f_dir==='in'}))})}
+  setInterval(function(){if(!document.hidden&&sb&&session)checkReq()},60000);
   function fetchFriends(cb){
     if(!sb||!session)return;
     sb.rpc('list_friends').then(function(r){cb(r.error?null:(r.data||[]))});
@@ -926,8 +930,9 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     frows=rows;fbody.innerHTML='';
     if(rows===null){var e=document.createElement('p');e.className='fhint';e.textContent='não foi possível carregar. tente de novo.';fbody.appendChild(e);return}
     var inr=rows.filter(function(f){return f.f_dir==='in'}),out=rows.filter(function(f){return f.f_dir==='out'}),fl=rows.filter(function(f){return f.f_dir==='friend'});
-    setReq(inr.length);
-    document.getElementById('freqb').classList.toggle('badge',inr.length>0);
+    if(fr.classList.contains('open')){markSeen('ofensiva:seenreq',inr);if(fview==='req')markSeen('ofensiva:seenlist',inr)}
+    setReq(inr);
+    document.getElementById('freqb').classList.toggle('badge',unseen('ofensiva:seenlist',inr));
     if(fview==='req'){secE('RECEBIDAS',inr,'nenhuma solicitação recebida');secE('PENDENTES',out,'nenhuma solicitação pendente');return}
     if(!fl.length){var h=document.createElement('p');h.className='fhint';h.innerHTML='nenhum amigo ainda.<br>toque no + e digite o ID de quem você quer adicionar.'+(inr.length?'<br>você tem solicitações novas.':'');fbody.appendChild(h);return}
     sec('SEUS AMIGOS',fl);
