@@ -134,9 +134,9 @@ body #help{padding-bottom:96px;background:#000}
 #help .htop button:active{transform:translateX(-3px);color:#fff}
 #help .htop svg{width:24px;height:24px}
 #help .htop span{font-size:11px;font-weight:600;letter-spacing:.22em;color:#5d5a53}
-body #help .acct{padding-bottom:18px;border-bottom:1px solid var(--line)}
-body #help .apoio{margin-top:18px;gap:12px;padding:16px}
-body #help .beta{margin-top:16px;font-size:10.5px}
+body #help .acct{padding-bottom:12px}
+body #help .apoio{margin-top:14px;gap:12px;padding:16px}
+
 .apoio .prow{display:flex;align-items:center;gap:10px}
 .apoio .prow .pix{min-width:0;flex:1;padding:0 18px}
 .apoio .qrb{height:46px;padding:0 18px;border:2px solid #3a3833;border-radius:26px;background:none;color:#b4afa5;font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;cursor:pointer;flex:none}
@@ -210,20 +210,20 @@ body #help .beta{margin-top:16px;font-size:10.5px}
 #dock button:active{transform:scale(.88)}
 #help .lnk{align-self:flex-start;background:none;border:0;padding:8px 0;color:#7d786e;font:inherit;font-size:12px;letter-spacing:.18em;cursor:pointer}
 #help .lnk[hidden]{display:none}
-.acct{width:100%;flex:none;border:1px solid var(--line);border-radius:22px;background:#0b0b0b;padding:18px;display:flex;flex-direction:column;gap:12px}
-.acct .row{display:flex;align-items:center;gap:16px}
-.av{width:58px;height:58px;flex:none;border-radius:50%;border:2.5px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;background:#000}
+.acct{width:100%;flex:none;border:1px solid var(--line);border-radius:18px;background:#0b0b0b;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.acct .row{display:flex;align-items:center;gap:12px}
+.av{width:42px;height:42px;flex:none;border-radius:50%;border:2px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;background:#000}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
-.av svg{width:26px;height:26px}
+.av svg{width:20px;height:20px}
 .acct .ai{min-width:0;flex:1}
-.acct .an{font-size:16px;font-weight:600;letter-spacing:.1em;overflow-wrap:anywhere}
-.acct .as{margin-top:3px;font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--dim);text-transform:none;overflow-wrap:anywhere}
+.acct .an{font-size:14px;font-weight:600;letter-spacing:.1em;overflow-wrap:anywhere}
+.acct .as{margin-top:2px;font-size:10.5px;font-weight:500;letter-spacing:.06em;color:var(--dim);text-transform:none;overflow-wrap:anywhere}
 .acct .acts{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px}
-.acct .acts button,.acct .rbox button{background:none;border:0;padding:8px 0;color:#b4afa5;font:inherit;font-size:12px;font-weight:600;letter-spacing:.14em;cursor:pointer}
+.acct .acts button,.acct .rbox button{background:none;border:0;padding:6px 0;color:#b4afa5;font:inherit;font-size:11px;font-weight:600;letter-spacing:.14em;cursor:pointer}
 .acct .acts button[hidden]{display:none}
 .acct .rbox{display:none;flex-direction:column;gap:8px}
 .acct .rbox.on{display:flex}
-.acct .rbox input{width:100%;background:#000;border:1px solid #34312c;border-radius:14px;color:#fff;font:inherit;font-size:16px;font-weight:600;letter-spacing:.1em;padding:12px 14px;outline:none}
+.acct .rbox input{width:100%;background:#000;border:1px solid #34312c;border-radius:14px;color:#fff;font:inherit;font-size:16px;font-weight:600;letter-spacing:.1em;padding:9px 14px;outline:none}
 .acct .rbox input:focus{border-color:#6f6a60}
 .acct .note{font-size:11px;font-weight:500;letter-spacing:.08em;line-height:1.6;color:#6a665d}
 .acct .note:empty{display:none}
@@ -240,8 +240,17 @@ body #help .beta{margin-top:16px;font-size:10.5px}
 .apoio .qr{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .apoio .qr svg{width:156px;height:156px;border-radius:12px;display:block}
 .apoio .qr span{font-size:11px;font-weight:500;letter-spacing:.08em;color:#6a665d}
-#help .beta{display:flex;align-items:flex-start;gap:12px;margin:14px 2px 0;font-size:11px;font-weight:500;letter-spacing:.08em;line-height:1.6;color:#6f6a60}
-#help .beta b{flex:none;padding:3px 9px;border:1.5px solid var(--fire);border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--fire);line-height:1.4}
+#help .ttl{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#help .ttl .bt{padding:2px 8px;border:1.5px solid var(--fire);border-radius:999px;font-size:9px;font-weight:700;letter-spacing:.16em;color:var(--fire);line-height:1.4}
+#help .acct .acts .lnk{align-self:center}
+.acct .acts .bki{width:32px;height:32px;padding:0;margin-left:-8px;display:flex;align-items:center;justify-content:center;color:#6f6a60;border-radius:50%;transition:color .2s,transform .15s}
+.acct .acts .bki svg{width:18px;height:18px}
+.acct .acts .bki:active{transform:scale(.92)}
+.acct .acts .bki.on{color:#fff}
+.acct .bkp{display:none;flex-direction:column;gap:0;margin-top:2px;padding-top:6px;border-top:1px solid var(--line)}
+.acct .bkp.on{display:flex}
+.acct .bkp .note{font-size:10px;margin-bottom:2px}
+
 #login{position:fixed;inset:0;z-index:10;background:#000;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #login.open{display:flex}
 #login h1{padding:64px 26px 0}
@@ -281,9 +290,9 @@ body #help .beta{margin-top:16px;font-size:10.5px}
 #help .close{text-align:center;font-size:11px;letter-spacing:.2em;color:#4a4740}
 .acct .myid{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .acct .myid[hidden]{display:none}
-.acct .myid .lbl{font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--dim)}
-.acct .myid button{background:none;border:0;padding:8px 0;color:#fff;font:inherit;font-size:16px;font-weight:700;letter-spacing:.14em;cursor:pointer;display:flex;align-items:center;gap:10px}
-.acct .myid svg{width:16px;height:16px;flex:none}
+.acct .myid .lbl{font-size:10px;font-weight:600;letter-spacing:.18em;color:var(--dim)}
+.acct .myid button{background:none;border:0;padding:4px 0;color:#fff;font:inherit;font-size:14px;font-weight:700;letter-spacing:.14em;cursor:pointer;display:flex;align-items:center;gap:8px}
+.acct .myid svg{width:14px;height:14px;flex:none}
 #tg,#face{position:relative}
 .fav img{width:100%;height:100%;object-fit:cover;display:block}
 #pf{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
@@ -359,6 +368,8 @@ body #help .beta{margin-top:16px;font-size:10.5px}
 #friends .fav{width:46px;height:46px;flex:none;border-radius:50%;border:2.5px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;background:#000}
 #friends .fav img{width:100%;height:100%;object-fit:cover;display:block}
 #friends .fn{flex:1;min-width:0;font-size:16px;font-weight:600;letter-spacing:.1em;overflow-wrap:anywhere}
+#friends .fgold{width:34px;height:38px;flex:none}
+#friends .fgold svg{width:100%;height:100%;overflow:visible}
 #friends .ftag{font-size:11px;font-weight:500;letter-spacing:.14em;color:var(--dim)}
 #friends .ib{position:relative}
 #friends .ib.badge::after{top:-4px;right:-4px;border-color:#000}
@@ -402,7 +413,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
 <div id="shm" role="dialog" aria-label="Hábito juntos"><div class="shc"><div id="shbox"></div></div></div>
 <div id="toast"></div>
 <div id="help" role="dialog" aria-label="Configurações">
-  <div class="htop"><button id="hback" type="button" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><span>CONFIGURAÇÕES</span></div>
+  <div class="htop"><button id="hback" type="button" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ttl"><span>CONFIGURAÇÕES</span><b class="bt">BETA</b></div></div>
   <div class="acct" id="acct">
     <div class="row"><div class="av" id="av"></div><div class="ai"><div class="an" id="an"></div><div class="as" id="as"></div></div></div>
     <div class="myid" id="myid" hidden><span class="lbl">SEU ID</span><button id="idb" type="button" aria-label="Copiar ID"><span id="idv">#</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></div>
@@ -411,12 +422,13 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       <div class="note" id="rhint">Você só pode alterar o nome 1 vez por mês.</div>
       <div class="acts"><button id="rsv">Salvar</button><button id="rcx">Cancelar</button></div>
     </div>
-    <div class="acts" id="acts"><button id="ren">Alterar nome</button><button id="gin" hidden>Entrar ou criar conta</button><button class="lnk" id="out" hidden>Sair da conta</button></div>
+    <div class="acts" id="acts"><button id="ren">Alterar nome</button><button id="gin" hidden>Entrar ou criar conta</button><button class="lnk" id="out" hidden>Sair da conta</button><button class="bki" id="bkb" type="button" aria-label="Backup e restauração" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg></button></div>
     <div class="note" id="rnote"></div>
-    <div class="note" id="cnote"></div>
-    <div class="acts"><button class="lnk" id="rst" type="button" hidden>Restaurar hábitos apagados</button></div>
+    <div class="bkp" id="bkp">
+      <div class="note" id="cnote"></div>
+      <div class="acts"><button class="lnk" id="bsv" type="button">Salvar agora</button><button class="lnk" id="rst" type="button">Restaurar hábitos apagados</button></div>
+    </div>
   </div>
-  <div class="beta"><b>BETA</b><span>O Ofensiva está em fase de testes. Podem ocorrer erros e mudanças. Com uma conta, seus hábitos têm backup na nuvem. Sem conta, ficam só neste aparelho.</span></div>
   <div class="apoio" id="apoio">
     <div class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span>Doe um café</span></div>
     <div class="at">O Ofensiva é gratuito. Estamos juntando para registrar um domínio próprio para o app, e cada café ajuda a chegar lá.</div>
@@ -489,6 +501,41 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       }
     }catch(e){}
   }
+  /* ===== efeitos sonoros: toque e voltar ===== */
+  var sfxT=0;
+  function sfxCtx(){
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.state==='suspended')ac.resume();
+    return ac;
+  }
+  function sfxNote(f0,f1,t0,dur,vol){
+    var o=ac.createOscillator(),g=ac.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(f0,t0);
+    if(f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);
+    g.gain.setValueAtTime(.0001,t0);
+    g.gain.exponentialRampToValueAtTime(vol,t0+.006);
+    g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+    o.connect(g);g.connect(ac.destination);
+    o.start(t0);o.stop(t0+dur+.02);
+  }
+  /* toque: um "tic" curto e suave */
+  function sfxClick(){try{sfxCtx();sfxNote(1000,640,ac.currentTime,.07,.10)}catch(e){}}
+  /* voltar: duas notas descendo, como um recuo */
+  function sfxBack(){try{sfxCtx();var t=ac.currentTime;sfxNote(620,620,t,.07,.09);sfxNote(440,320,t+.065,.13,.09)}catch(e){}}
+  var BACK_SEL='#hback,#hx,#fx,#pfx,#rcx,[aria-label="Fechar"],[aria-label^="Voltar"]';
+  document.addEventListener('click',function(e){
+    var el=e.target;if(!el||!el.closest)return;
+    if(el.closest('.dot'))return;   /* marcar hábito já tem o som da chama */
+    var now=Date.now();if(now-sfxT<80)return;
+    var h=document.getElementById('help'),back=false;
+    var t=el.closest('button,a,[role="button"],summary,label,#tg,#gear,#face,#trophy');
+    if(t){back=t.matches(BACK_SEL)||/^(cancelar|voltar|fechar)/i.test((t.textContent||'').trim())}
+    else if(h&&h.classList.contains('open')&&!el.closest('.legal a,.acct,.apoio,.htop'))back=true;
+    else if(el.id==='shm')back=true;
+    else return;
+    sfxT=now;back?sfxBack():sfxClick();
+  },true);
   function FLAME(on){return '<svg class="flame'+(on?' lit':'')+'" viewBox="2 3 22 24" aria-hidden="true"><path class="o" d="M4 11c0-1.700 1.200-3 3-3 1.200 0 2.200.6 3 1.300 1-.9 2-2 2-3.600 0-.9.800-1.500 1.700-1C18.700 6.600 22 11.200 22 16.500a9 9 0 0 1-18 0z"/><path class="d" d="M13 12.500c1.600 2.200 3.500 3.700 3.500 6a3.500 3.500 0 0 1-7 0c0-2.300 1.900-3.800 3.500-6z"/></svg>'}
   function render(){
     list.innerHTML='';
@@ -498,7 +545,8 @@ body #help .beta{margin-top:16px;font-size:10.5px}
       list.appendChild(h);
     }
     var w=week(),todayK=w.filter(function(d){return d.today})[0].k;
-    habits.forEach(function(hb){
+    var ordered=habits.filter(function(h){return h.sid}).concat(habits.filter(function(h){return !h.sid}));
+    ordered.forEach(function(hb){
       var row=document.createElement('div');row.className='habit'+(hb.sid?' gold':'')+(hb.id===fresh?' in':'');row.dataset.id=hb.id;
       var n=document.createElement('div');n.className='name';n.textContent=hb.name;
       var top=document.createElement('div');top.className='top';
@@ -718,7 +766,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
   document.getElementById('hback').addEventListener('click',function(){help.classList.remove('open')});
   var qrb=document.getElementById('qrb'),qrw=document.querySelector('.apoio .qr');
   qrb.addEventListener('click',function(){var on=!qrw.classList.contains('on');qrw.classList.toggle('on',on);qrb.setAttribute('aria-expanded',on);qrb.textContent=on?'OCULTAR QR':'QR CODE'});
-  document.getElementById('gear').addEventListener('click',function(){closeRename();renderAcct();renderCloud();help.classList.add('open');playMeta()});
+  document.getElementById('gear').addEventListener('click',function(){closeRename();closeBkp();renderAcct();renderCloud();help.classList.add('open');playMeta()});
   help.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.legal a, .acct, .apoio, .htop'))return;help.classList.remove('open')});
     /* boas-vindas */
   var who=document.getElementById('who'),onb=document.getElementById('onb'),stage=document.getElementById('stage'),pgEl=document.getElementById('pg'),oi=0;
@@ -954,10 +1002,34 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     return a;
   }
   function mkBtn(cls,svg,label,fn){var b=document.createElement('button');b.type='button';b.className='ib sm '+cls;b.setAttribute('aria-label',label);b.innerHTML=svg;b.addEventListener('click',fn);return b}
+  var GOLD=[0,'#fbe08a','#d99a1c','#fff3c4','rgba(245,196,81,.6)','#7a4a00'];
+  /* acha o hábito juntos ativo com este amigo (por id, se o servidor mandar; senão por nome+foto) */
+  function sharedWith(f){
+    return (shr||[]).filter(function(x){
+      if(x.s_status!=='active'&&x.s_dir!=='active')return false;
+      if(x.s_puser)return x.s_puser===f.f_user;
+      return x.s_pname===f.f_name&&(x.s_avatar||null)===(f.f_avatar||null);
+    })[0];
+  }
+  /* sequência do hábito juntos = dias seguidos em que os dois cumpriram (o menor dos dois) */
+  function jointStreak(x,rows){
+    var uid=session.user.id,me=rows.filter(function(r){return r.r_user===uid})[0]||{},pa=rows.filter(function(r){return r.r_user!==uid})[0]||{};
+    var ms=Number(me.r_streak)||0,hb=habits.filter(function(h){return h.sid===x.s_id})[0];
+    if(hb)ms=hStreak(hb);
+    return Math.min(ms,Number(pa.r_streak)||0);
+  }
+  function goldFlame(x){
+    var w=el('div','fgold');w.setAttribute('role','img');
+    function paint(rows){var n=jointStreak(x,rows);w.innerHTML=rflame(n,'fg'+x.s_id,GOLD);w.setAttribute('aria-label','Hábito juntos: '+n+(n===1?' dia':' dias'))}
+    if(spg[x.s_id])paint(spg[x.s_id]);else w.innerHTML=rflame(0,'fg'+x.s_id,GOLD);
+    sb.rpc('shared_progress',{p_id:x.s_id}).then(function(r){if(r.error||!r.data)return;spg[x.s_id]=r.data;paint(r.data)});
+    return w;
+  }
   function frow(f){
     var r=document.createElement('div');r.className='frow';
     r.appendChild(mkAv(f.f_avatar,f.f_name));
     var n=document.createElement('div');n.className='fn';n.textContent=f.f_name||'Sem nome';r.appendChild(n);
+    if(f.f_dir==='friend'){var sx=sharedWith(f);if(sx)r.appendChild(goldFlame(sx))}
     if(f.f_dir==='friend'){
       r.style.cursor='pointer';r.tabIndex=0;r.setAttribute('role','button');
       r.addEventListener('click',function(){openFriendMenu(f)});
@@ -1041,20 +1113,19 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     shbox.appendChild(shBtn('Hábito juntos','gold',function(){openInvite(f)}));
     shbox.appendChild(shBtn('Fechar','ghost',closeSh));
   }
-  var SHM={sent:'Convite enviado',bad_name:'Nome não permitido. Tente outro.',not_friends:'Vocês não são mais amigos.',limit_me:'Você já tem 2 hábitos juntos (contando convites enviados).',limit_friend:'Seu amigo já tem 2 hábitos juntos.',friend_busy:'Seu amigo já tem convites demais esperando.',already:'Já existe um convite ou hábito juntos com esse amigo.'};
+  var SHM={sent:'Convite enviado',bad_name:'Nome não permitido. Tente outro.',not_friends:'Vocês não são mais amigos.',limit_me:'Você atingiu o limite de hábitos juntos.',limit_friend:'Seu amigo atingiu o limite de hábitos juntos.',friend_busy:'Seu amigo já tem convites demais esperando.',already:'Você e esse amigo já têm um hábito juntos (ou um convite pendente). Só pode haver 1 por amigo.'};
   function openInvite(f){
     var pn=firstName(f.f_name);
     shbox.innerHTML='';
     shbox.appendChild(mkAv(f.f_avatar,f.f_name));
     shbox.appendChild(el('h3',null,'Hábito juntos'));
-    shbox.appendChild(el('p',null,'Escolha o hábito que você e '+pn+' vão cumprir. Se aceitar, ele fica dourado para os dois. Cada um pode ter até 2.'));
+    shbox.appendChild(el('p',null,'Escolha o hábito que você e '+pn+' vão cumprir. Se aceitar, ele fica dourado para os dois. Só pode haver 1 hábito juntos por amigo.'));
     var inp2=document.createElement('input');inp2.maxLength=30;inp2.placeholder='NOME DO HÁBITO';inp2.autocomplete='off';inp2.setAttribute('autocapitalize','characters');inp2.setAttribute('aria-label','Nome do hábito');
     shbox.appendChild(inp2);
     var msg=el('p','shmsg');shbox.appendChild(msg);
     var go=shBtn('Enviar convite','gold',function(){
       var v=inp2.value.trim();
       if(!v){msg.textContent='Digite o nome do hábito.';return}
-      if((shr||[]).filter(function(x){return x.s_dir==='active'||x.s_dir==='out'}).length>=2){msg.textContent=SHM.limit_me;return}
       go.disabled=true;msg.textContent='Enviando...';
       sb.rpc('invite_shared',{p_friend:f.f_user,p_name:v}).then(function(r){
         go.disabled=false;
@@ -1124,7 +1195,7 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     if(x.s_dir==='in'){
       r.appendChild(mkBtn('ok',ICO_OK,'Aceitar',function(){
         sb.rpc('respond_shared',{p_id:x.s_id,p_accept:true}).then(function(q){
-          if(q.error)toast('Não foi possível aceitar');else if(q.data==='limit_me')toast('Você já tem 2 hábitos juntos');else if(q.data==='gone')toast('Esse convite não existe mais');
+          if(q.error)toast('Não foi possível aceitar');else if(q.data==='limit_me')toast('Você atingiu o limite de hábitos juntos');else if(q.data==='gone')toast('Esse convite não existe mais');
           loadFriends();
         });
       }));
@@ -1231,8 +1302,8 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     if(!sb||!session)return;
     rankMe(function(m){if(!m)return;rankOn=!!m.r_in;if(rankOn)syncRank()});
   }
-  function rflame(n,i){
-    var s=null,k;for(k=0;k<STAGES.length;k++){if(n>=STAGES[k][0]){s=STAGES[k];break}}
+  function rflame(n,i,fixed){
+    var s=fixed||null,k;if(!fixed)for(k=0;k<STAGES.length;k++){if(n>=STAGES[k][0]){s=STAGES[k];break}}
     var c1=s?s[1]:'#3a3a3a',c2=s?s[2]:'#262626',c3=s?s[3]:'#4a4a4a',cn=s?s[5]:'#8a857a',g=s?s[4]:'rgba(0,0,0,0)';
     var L=String(n).length,fs=L>2?4.5:L>1?5.8:7;
     return '<svg viewBox="2 3 22 24" aria-hidden="true" style="filter:drop-shadow(0 0 5px '+g+')"><defs><linearGradient id="rg'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><path d="M4 11c0-1.700 1.200-3 3-3 1.200 0 2.200.6 3 1.300 1-.9 2-2 2-3.600 0-.9.800-1.500 1.700-1C18.700 6.600 22 11.200 22 16.500a9 9 0 0 1-18 0z" fill="url(#rg'+i+')"/><path d="M13 10.500c2.400 3 5 5 5 8.500a5 5 0 0 1-10 0c0-3.500 2.600-5.500 5-8.500z" fill="'+c3+'" opacity=".92"/><text x="13" y="19.400" text-anchor="middle" dominant-baseline="central" font-size="'+fs+'" font-weight="900" fill="'+cn+'" style="font-family:Nunito,ui-rounded,system-ui,sans-serif">'+n+'</text></svg>';
@@ -1436,13 +1507,18 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     if(s<60)return 'agora';if(s<3600)return 'há '+Math.floor(s/60)+' min';
     if(s<86400)return 'há '+Math.floor(s/3600)+' h';return 'há '+Math.floor(s/86400)+' d';
   }
+  function closeBkp(){
+    var p=document.getElementById('bkp'),b=document.getElementById('bkb');
+    if(p)p.classList.remove('on');
+    if(b){b.classList.remove('on');b.setAttribute('aria-expanded','false')}
+  }
   function renderCloud(){
-    var rb=document.getElementById('rst');if(rb)rb.hidden=!session;
+    var rb=document.getElementById('bkb');if(rb)rb.hidden=!session;
     var n=document.getElementById('cnote');if(!n)return;
-    if(!session){n.textContent='Sem conta: seus hábitos ficam só neste aparelho. Entre com uma conta para ter backup na nuvem.';return}
-    if(cl.err)n.textContent='Backup na nuvem: não foi possível salvar agora. Seus hábitos estão salvos neste aparelho e vamos tentar de novo.';
-    else if(lg(LS_DIRTY,'')==='1')n.textContent='Backup na nuvem: salvando...';
-    else{var t=parseInt(lg(LS_OK,'0'),10)||0;n.textContent=t?'Backup na nuvem ativo · salvo '+agoTxt(t):'Backup na nuvem: conectando...'}
+    if(!session){n.textContent='';closeBkp();return}
+    if(cl.err)n.textContent='Não foi possível salvar agora. Seus hábitos estão neste aparelho e vamos tentar de novo.';
+    else if(lg(LS_DIRTY,'')==='1')n.textContent='Salvando...';
+    else{var t=parseInt(lg(LS_OK,'0'),10)||0;n.textContent=t?'Salvo na nuvem · '+agoTxt(t):'Conectando...'}
   }
   function applyView(){render()}
   function setLocal(h,d,rts){
@@ -1526,7 +1602,18 @@ body #help .beta{margin-top:16px;font-size:10.5px}
     });
   }
   /* traz de volta os hábitos que estão na cópia mais recente do histórico e não estão na lista */
+  document.getElementById('bkb').addEventListener('click',function(){
+    var p=document.getElementById('bkp'),on=!p.classList.contains('on');
+    p.classList.toggle('on',on);this.classList.toggle('on',on);this.setAttribute('aria-expanded',on);
+    if(on)renderCloud();
+  });
+  document.getElementById('bsv').addEventListener('click',function(){
+    if(!sb||!session)return;
+    toast('Salvando...');
+    cloudSync().then(function(){if(!cl.busy)toast(cl.err?'Não foi possível salvar agora':'Salvo na nuvem');renderCloud()});
+  });
   document.getElementById('rst').addEventListener('click',function(){
+    closeBkp();
     if(!sb||!session)return;
     sb.from('user_data_history').select('habits').order('saved_at',{ascending:false}).limit(60).then(function(r){
       if(r.error){toast('Não foi possível restaurar agora');return}
