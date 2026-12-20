@@ -363,7 +363,10 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
 #friends .ib.ghost{border-color:#3a3833}
 #friends .ib.ghost svg{stroke:#8f8a7f}
 #friends .fbox{max-height:0;overflow:hidden;opacity:0;transition:max-height .35s ease,opacity .3s ease}
-#friends .fbox.on{max-height:130px;opacity:1}
+#friends .fbox.on{max-height:200px;opacity:1}
+#friends .fshare{margin:10px 0 4px;width:100%;height:44px;border:2px solid #3a3833;border-radius:22px;background:none;color:#fff;font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .15s,border-color .2s}
+#friends .fshare:active{transform:scale(.97);border-color:#8b8579}
+#friends .fshare svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #friends .erow2{display:flex;align-items:center;gap:8px;margin-top:26px;border-bottom:3px solid #fff}
 #friends .erow2 .hash{font-size:24px;font-weight:600;color:var(--dim)}
 #friends .erow2 input{flex:1;min-width:0;background:none;border:0;border-radius:0;outline:none;color:#fff;font:inherit;font-size:24px;font-weight:600;letter-spacing:.16em;padding:8px 0}
@@ -480,6 +483,7 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
   <div class="fbox" id="fbox">
     <div class="erow2"><span class="hash">#</span><input id="fcode" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="ID DO AMIGO" aria-label="ID do amigo"><button id="fsend" type="button" aria-label="Enviar solicitação"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
     <div class="fmsg" id="fmsg"></div>
+    <button class="fshare" id="fshare" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>Convidar por link</button>
   </div>
   <div id="fbody"></div>
 </div>
@@ -864,6 +868,15 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
 
   /* ===== login ===== */
   var login=document.getElementById('login'),lmsg=document.getElementById('lmsg'),lem=document.getElementById('lem'),outB=document.getElementById('out');
+  /* link de convite: guarda quem convidou até a pessoa entrar */
+  (function(){try{
+    var q=new URLSearchParams(location.search).get('amigo');
+    if(q&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(q)){
+      localStorage.setItem('ofensiva:invite',q.toLowerCase());
+      var u=new URL(location.href);u.searchParams.delete('amigo');
+      history.replaceState(null,'',u.pathname+u.search+u.hash);
+    }
+  }catch(e){}})();
   var redir=location.origin+location.pathname;
   function msg(t){lmsg.textContent=t}
   function openLogin(){msg('');login.classList.add('open')}
@@ -1001,6 +1014,7 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
       var row=r.data&&(Array.isArray(r.data)?r.data[0]:r.data);
       if(!r.error&&row&&row.r_code){
         myCode=row.r_code;try{localStorage.setItem('ofensiva:code',myCode)}catch(e){}
+        claimInvite();
         /* o servidor é quem manda no nome: se ele recusou, volta ao nome aceito */
         if(getName()===sent&&(row.r_name||'')!==sent.slice(0,20)){
           try{if(row.r_name)localStorage.setItem('ofensiva:name',row.r_name);else localStorage.removeItem('ofensiva:name')}catch(e){}
@@ -1294,6 +1308,53 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
   document.getElementById('fx').addEventListener('click',function(){fcode.blur();fr.classList.remove('open')});
   document.getElementById('fsend').addEventListener('click',sendReq);
   fcode.addEventListener('input',function(){fcode.value=fcode.value.replace(/\D/g,'').slice(0,7)});
+
+  /* ===== convite por link ===== */
+  var inviteImg=null,inviteImgTried=false,claiming=false;
+  function preloadInviteImg(){
+    if(inviteImgTried)return;inviteImgTried=true;
+    try{fetch('icons/apple-touch-icon.png').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){inviteImg=new File([b],'ofensiva.png',{type:b.type||'image/png'})}).catch(function(){})}catch(e){}
+  }
+  function inviteText(){
+    var md=(session.user.user_metadata)||{},nm=getName()||String(md.full_name||md.name||'').split(' ')[0];
+    var link=redir+'?amigo='+session.user.id;
+    return (nm?nm+' te convidou para o Ofensiva 🔥':'Te convidei para o Ofensiva 🔥')+'\nCrie hábitos, mantenha sua sequência e vamos juntos. Entre pelo meu link e já vem comigo como amigo:\n'+link;
+  }
+  function copyInvite(text){
+    function ok(){toast('Convite copiado')}
+    function old(){var t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){toast('Não foi possível copiar')}document.body.removeChild(t)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,old);else old();
+  }
+  function shareInvite(){
+    if(!session)return;
+    var text=inviteText(),data={title:'Ofensiva',text:text};
+    if(!navigator.share){copyInvite(text);return}
+    if(inviteImg&&navigator.canShare&&navigator.canShare({files:[inviteImg]}))data.files=[inviteImg];
+    navigator.share(data).catch(function(e){
+      if(e&&e.name==='AbortError')return;
+      if(data.files){navigator.share({title:'Ofensiva',text:text}).catch(function(e2){if(!e2||e2.name!=='AbortError')copyInvite(text)})}
+      else copyInvite(text);
+    });
+  }
+  document.getElementById('fshare').addEventListener('click',shareInvite);
+  document.getElementById('fadd').addEventListener('click',preloadInviteImg);
+  /* quem entrou por um link já recebe o pedido de amizade de quem convidou */
+  function claimInvite(){
+    if(claiming||!sb||!session||!myCode)return;
+    var inv='';try{inv=localStorage.getItem('ofensiva:invite')||''}catch(e){}
+    if(!inv)return;
+    function clear(){try{localStorage.removeItem('ofensiva:invite')}catch(e){}}
+    if(inv===session.user.id){clear();return}
+    claiming=true;
+    sb.rpc('claim_invite',{p_inviter:inv,p_my_code:myCode}).then(function(r){
+      claiming=false;
+      if(r.error)return; /* mantém para tentar de novo (ex.: SQL ainda não instalado) */
+      clear();
+      if(r.data==='sent')toast('Você recebeu um pedido de amizade');
+      else if(r.data==='accepted')toast('Vocês agora são amigos');
+      loadFriends();
+    });
+  }
   fcode.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendReq()}});
   document.getElementById('idb').addEventListener('click',function(){
     var v='#'+myCode,l=document.getElementById('idv');
