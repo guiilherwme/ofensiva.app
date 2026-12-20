@@ -955,7 +955,7 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
   document.getElementById('lg').addEventListener('click',function(){
     if(!sb){msg('Supabase ainda não configurado');return}
     msg('');
-    sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redir}}).then(function(r){if(r.error)msg('Não foi possível entrar com Google')});
+    sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redir,queryParams:{prompt:'select_account'}}}).then(function(r){if(r.error)msg('Não foi possível entrar com Google')});
   });
   function sendLink(){
     var em=lem.value.trim();
@@ -1311,14 +1311,25 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
 
   /* ===== convite por link ===== */
   var inviteImg=null,inviteImgTried=false,claiming=false;
+  function loadImg(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src})}
   function preloadInviteImg(){
     if(inviteImgTried)return;inviteImgTried=true;
-    try{fetch('icons/apple-touch-icon.png').then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){inviteImg=new File([b],'ofensiva.png',{type:b.type||'image/png'})}).catch(function(){})}catch(e){}
+    var srcs=['icons/android-chrome-512x512.png','icons/apple-touch-icon.png'];
+    (function next(k){
+      if(k>=srcs.length)return;
+      loadImg(srcs[k]).then(function(img){
+        var c=document.createElement('canvas');c.width=1200;c.height=630;
+        var x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,1200,630);
+        var h=470,w=h*img.width/img.height;
+        x.imageSmoothingQuality='high';x.drawImage(img,(1200-w)/2,(630-h)/2,w,h);
+        c.toBlob(function(bl){if(bl)inviteImg=new File([bl],'ofensiva.png',{type:'image/png'})},'image/png');
+      }).catch(function(){next(k+1)});
+    })(0);
   }
   function inviteText(){
     var md=(session.user.user_metadata)||{},nm=getName()||String(md.full_name||md.name||'').split(' ')[0];
     var link=redir+'?amigo='+session.user.id;
-    return (nm?nm+' te convidou para o Ofensiva 🔥':'Te convidei para o Ofensiva 🔥')+'\nCrie hábitos, mantenha sua sequência e vamos juntos. Entre pelo meu link e já vem comigo como amigo:\n'+link;
+    return (nm?nm+' te convidou para o Ofensiva 🔥':'Te convidei para o Ofensiva 🔥')+'\nCrie hábitos individuais ou coletivos para competir um com o outro mantendo a sequência. Entre pelo meu link para iniciarmos uma amizade:\n'+link;
   }
   function copyInvite(text){
     function ok(){toast('Convite copiado')}
