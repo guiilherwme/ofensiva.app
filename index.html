@@ -11,6 +11,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Ofensiva">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Nunito:wght@900&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -208,6 +212,28 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
 #dock .it{opacity:0;pointer-events:none;transition:opacity .15s}
 #dock.open .it{opacity:1;pointer-events:auto;transition:opacity .3s .15s}
 #dock button:active{transform:scale(.88)}
+.inst{width:100%;flex:none;margin-top:14px;border:1px solid var(--line);border-radius:18px;background:#0b0b0b;padding:16px;display:flex;flex-direction:column;gap:10px}
+.inst[hidden]{display:none}
+.inst .it{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.inst .id{font-size:12px;font-weight:500;letter-spacing:.05em;line-height:1.6;color:#b4afa5;text-transform:none}
+.inst button{height:46px;border:0;border-radius:23px;background:#fff;color:#000;font:inherit;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .15s}
+.inst button:active{transform:scale(.97)}
+.inst button svg{width:17px;height:17px;fill:none;stroke:#000;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#inban{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:3;max-width:420px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:14px 8px 14px 16px;background:#101011;border:1px solid #34312c;border-radius:22px;box-shadow:0 12px 34px rgba(0,0,0,.75);opacity:0;transform:translateY(18px) scale(.97);transition:opacity .3s,transform .4s cubic-bezier(.2,.9,.25,1.1)}
+#inban.on{opacity:1;transform:none}
+#inban[hidden]{display:none}
+#inban .bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#inban .bt b{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+#inban .bt span{font-size:12px;font-weight:500;letter-spacing:.03em;line-height:1.45;color:#b4afa5;text-transform:none}
+#inban .go{flex:none;height:38px;padding:0 16px;border:0;border-radius:19px;background:#fff;color:#000;font:inherit;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:transform .15s}
+#inban .go:active{transform:scale(.96)}
+#inban .x{flex:none;width:34px;height:34px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#inban .x .ico{width:18px;height:18px;opacity:.85}
+#shm .ist{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%}
+#shm .ist b{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #e8b93a;color:#e8b93a;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+#shm .ist span{font-size:13px;letter-spacing:.04em;line-height:1.6;color:#d9d3c6;text-transform:none}
+#shm .ist span em{font-style:normal;color:#fff;font-weight:700}
+#shm .ist svg{width:16px;height:16px;vertical-align:-3px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #help .lnk{align-self:flex-start;background:none;border:0;padding:8px 0;color:#7d786e;font:inherit;font-size:12px;letter-spacing:.18em;cursor:pointer}
 #help .lnk[hidden]{display:none}
 .acct{width:100%;flex:none;border:1px solid var(--line);border-radius:18px;background:#0b0b0b;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
@@ -445,6 +471,11 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
 <div id="pf" role="dialog" aria-label="Perfil do amigo"><div class="pfc"><div id="pfbox"></div><button id="pfx" type="button">Fechar</button></div></div>
 <div id="shm" role="dialog" aria-label="Hábito juntos"><div class="shc"><div id="shbox"></div></div></div>
 <div id="toast"></div>
+<div id="inban" hidden role="region" aria-label="Instalar o app">
+  <div class="bt"><b>Instale o Ofensiva</b><span id="inbs"></span></div>
+  <button class="go" id="inbgo" type="button">Instalar</button>
+  <button class="x" id="inbx" type="button" aria-label="Fechar aviso"><span class="ico ico-x" aria-hidden="true"></span></button>
+</div>
 <div id="help" role="dialog" aria-label="Configurações">
   <div class="htop"><button id="hback" type="button" aria-label="Voltar ao início"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ttl"><span>CONFIGURAÇÕES</span><b class="bt">BETA</b></div></div>
   <div class="acct" id="acct">
@@ -461,6 +492,11 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
       <div class="note" id="cnote"></div>
       <div class="acts"><button class="lnk" id="bsv" type="button">Salvar agora</button><button class="lnk" id="rst" type="button">Restaurar hábitos apagados</button></div>
     </div>
+  </div>
+  <div class="inst" id="inst">
+    <div class="it">Baixe o app</div>
+    <div class="id">Tenha o Ofensiva na tela inicial, em tela cheia e sempre à mão.</div>
+    <button id="instb" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg>Baixar app</button>
   </div>
   <div class="apoio" id="apoio">
     <div class="ah"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v2M10 2v2M14 2v2"/></svg><span>Doe um café</span></div>
@@ -658,7 +694,7 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
     hb.mt=hb.mt||{};hb.mt[b.dataset.k]=Date.now();
     b.classList.toggle('on');save();
     updateStreak();
-    var on=!!hb.days[b.dataset.k];b.closest('.habit').querySelector('.flame').classList.toggle('lit',on);if(on)playFlame();
+    var on=!!hb.days[b.dataset.k];b.closest('.habit').querySelector('.flame').classList.toggle('lit',on);if(on){playFlame();instAfterMark()}
     try{navigator.vibrate&&navigator.vibrate(12)}catch(_){}
   });
 
@@ -1122,6 +1158,93 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
     });
   }
   document.getElementById('pfx').addEventListener('click',function(){document.getElementById('pf').classList.remove('open')});
+  /* ===== instalar como app ===== */
+  var INST_KEY='ofensiva:inst',instEv=null,instCard=document.getElementById('inst'),instBtn=document.getElementById('instb');
+  var inban=document.getElementById('inban'),inbs=document.getElementById('inbs'),inbgo=document.getElementById('inbgo');
+  var DAY=864e5,INST_GAPS=[1,3,7]; /* dias até o aviso voltar: 1º, 2º, depois a cada 7 */
+  function isStandalone(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+  function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+  function isAndroid(){return /android/i.test(navigator.userAgent)}
+  function inAppBrowser(){return /Instagram|FBAN|FBAV|FB_IAB|MicroMessenger/i.test(navigator.userAgent)}
+  function instGet(){try{return JSON.parse(localStorage.getItem(INST_KEY))||{}}catch(e){return {}}}
+  function instSet(o){try{localStorage.setItem(INST_KEY,JSON.stringify(o))}catch(e){}}
+  function banHide(){inban.classList.remove('on');setTimeout(function(){if(!inban.classList.contains('on'))inban.hidden=true},320)}
+  function instDone(){var st=instGet();if(!st.done){st.done=1;instSet(st)}instCard.hidden=true;banHide()}
+  function banOk(){
+    if(!(isIOS()||isAndroid()))return false;           /* avisos só no celular */
+    if(isStandalone()||instGet().done)return false;      /* já instalou */
+    if(isAndroid()&&!instEv)return false;               /* Android só avisa se o navegador permite instalar */
+    return true;
+  }
+  function banBlocked(){
+    return ['onb','login','help','friends','rank','pf','shm'].some(function(id){var e=document.getElementById(id);return e&&e.classList.contains('open')});
+  }
+  function banShow(){
+    var st=instGet();st.shown=1;st.next=Date.now()+DAY;instSet(st); /* mesmo sem fechar, só volta depois de 1 dia */
+    inbs.textContent=isIOS()?'Abra mais rápido, em tela cheia, direto da tela inicial.':'Instale com um toque e abra direto da tela inicial.';
+    inbgo.textContent=isIOS()?'Como instalar':'Instalar';
+    inban.hidden=false;void inban.offsetWidth;inban.classList.add('on');
+  }
+  function instMaybe(why){
+    if(isStandalone()){instDone();return}
+    if(!banOk()||banBlocked()||!inban.hidden)return;
+    var st=instGet();
+    if(why==='load'&&!st.shown)return;                  /* o primeiro aviso é depois do 1º hábito marcado */
+    if(st.next&&Date.now()<st.next)return;
+    banShow();
+  }
+  function instAfterMark(){setTimeout(function(){instMaybe('mark')},1800)}
+  function banDismiss(){
+    var st=instGet();st.n=(st.n||0)+1;
+    st.next=Date.now()+INST_GAPS[Math.min(st.n-1,INST_GAPS.length-1)]*DAY;
+    instSet(st);banHide();
+  }
+  function instSteps(title,steps,intro){
+    shbox.innerHTML='';shm.classList.add('open');
+    shbox.appendChild(el('h3',null,title));
+    if(intro)shbox.appendChild(el('p',null,intro));
+    steps.forEach(function(t,i){
+      var r=el('div','ist');r.appendChild(el('b',null,String(i+1)));
+      var sp=document.createElement('span');sp.innerHTML=t;r.appendChild(sp);shbox.appendChild(r);
+    });
+    shbox.appendChild(shBtn('Entendi','gold',closeSh));
+  }
+  var ICO_SHARE='<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  function doInstall(){
+    if(instEv){
+      var e=instEv;instEv=null;e.prompt();
+      e.userChoice.then(function(c){if(c&&c.outcome==='accepted')instDone()});
+      return;
+    }
+    if(isIOS()){
+      instSteps('Instalar no iPhone',[
+        'Toque em <em>Compartilhar</em> '+ICO_SHARE+' na barra do Safari. Se não aparecer, toque nos três pontinhos e depois em Compartilhar.',
+        'Role a lista e escolha <em>Adicionar à Tela de Início</em>.',
+        'Toque em <em>Adicionar</em>. O Ofensiva aparece na tela inicial.'
+      ],inAppBrowser()?'Você está dentro de outro app. Toque nos três pontinhos e escolha Abrir no Safari antes de seguir.':'');
+    }else if(isAndroid()){
+      instSteps('Instalar o app',[
+        'Toque nos <em>três pontinhos</em> do navegador.',
+        'Escolha <em>Instalar app</em> ou <em>Adicionar à tela inicial</em>.',
+        'Confirme. O Ofensiva aparece junto dos seus outros apps.'
+      ],'Se não houver essa opção, o app pode já estar instalado.');
+    }else{
+      instSteps('Instalar o app',[
+        'No Chrome ou Edge, procure o ícone de instalar na barra de endereço.',
+        'Ou abra o menu e escolha <em>Instalar Ofensiva</em>.'
+      ],'Para ter o app no celular, abra este endereço pelo Safari (iPhone) ou Chrome (Android).');
+    }
+  }
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;setTimeout(function(){instMaybe('load')},3000)});
+  window.addEventListener('appinstalled',function(){instEv=null;instDone();toast('App instalado')});
+  instBtn.addEventListener('click',doInstall);
+  inbgo.addEventListener('click',function(){banDismissSilent();doInstall()});
+  function banDismissSilent(){banHide()}
+  document.getElementById('inbx').addEventListener('click',banDismiss);
+  instCard.hidden=isStandalone();
+  if(isStandalone())instDone();
+  setTimeout(function(){instMaybe('load')},4000);
+  if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
   /* ===== hábitos juntos ===== */
   var shr=null,spg={};
   function fetchShared(cb){if(!sb||!session)return;sb.rpc('list_shared').then(function(r){cb(r.error?null:(r.data||[]))})}
@@ -1314,7 +1437,7 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
   function loadImg(src){return new Promise(function(res,rej){var i=new Image();i.onload=function(){res(i)};i.onerror=rej;i.src=src})}
   function preloadInviteImg(){
     if(inviteImgTried)return;inviteImgTried=true;
-    var srcs=['icons/android-chrome-512x512.png','icons/apple-touch-icon.png'];
+    var srcs=['icons/icon-512.png','icons/apple-touch-icon.png'];
     (function next(k){
       if(k>=srcs.length)return;
       loadImg(srcs[k]).then(function(img){
