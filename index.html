@@ -240,6 +240,8 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
 .acct .row{display:flex;align-items:center;gap:12px}
 .av{width:42px;height:42px;flex:none;border-radius:50%;border:2px solid #fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:600;background:#000}
 .av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.edit{cursor:pointer;transition:transform .15s}
+.av.edit:active{transform:scale(.94)}
 .av svg{width:20px;height:20px}
 .acct .ai{min-width:0;flex:1}
 .acct .an{font-size:14px;font-weight:600;letter-spacing:.1em;overflow-wrap:anywhere}
@@ -486,7 +488,7 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
       <div class="note" id="rhint">Você só pode alterar o nome 1 vez por mês.</div>
       <div class="acts"><button id="rsv">Salvar</button><button id="rcx">Cancelar</button></div>
     </div>
-    <div class="acts" id="acts"><button id="ren">Alterar nome</button><button id="gin" hidden>Entrar ou criar conta</button><button class="lnk" id="out" hidden>Sair da conta</button><button class="bki" id="bkb" type="button" aria-label="Backup e restauração" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg></button></div>
+    <div class="acts" id="acts"><button id="ren">Alterar nome</button><button id="pic" type="button" hidden>Alterar foto</button><input type="file" id="picf" accept="image/*" hidden><button id="gin" hidden>Entrar ou criar conta</button><button class="lnk" id="out" hidden>Sair da conta</button><button class="bki" id="bkb" type="button" aria-label="Backup e restauração" aria-expanded="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg></button></div>
     <div class="note" id="rnote"></div>
     <div class="bkp" id="bkp">
       <div class="note" id="cnote"></div>
@@ -943,7 +945,7 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
     var av=document.getElementById('av'),an=document.getElementById('an'),as=document.getElementById('as');
     var ren=document.getElementById('ren'),gin=document.getElementById('gin'),note=document.getElementById('rnote');
     var u=session&&session.user,md=(u&&u.user_metadata)||{},nm=getName();
-    var photo=md.avatar_url||md.picture||'';
+    var photo=md.ofensiva_avatar||md.avatar_url||md.picture||'';
     function initial(){av.innerHTML='';if(nm){av.textContent=nm.charAt(0).toUpperCase()}else av.innerHTML=PERSON}
     av.innerHTML='';
     if(u&&/^https:\/\//.test(photo)){
@@ -953,6 +955,7 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
     an.textContent=nm||'Sem nome';
     as.textContent=u?(u.email||'Conta conectada'):'Modo convidado';
     gin.hidden=!!u;
+    document.getElementById('pic').hidden=!u;av.classList.toggle('edit',!!u);
     document.getElementById('myid').hidden=!(u&&myCode);document.getElementById('idv').textContent='#'+myCode;
     var nx=nextChange(),locked=nm&&nx&&Date.now()<nx;
     ren.hidden=!!locked;ren.textContent=nm?'Alterar nome':'Definir nome';
@@ -983,6 +986,53 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
     if(v!==cur){syncProfile();var n=document.getElementById('rnote');n.textContent=cur?'Nome alterado. Próxima alteração em '+dmy(nextChange()):'Nome salvo'}
   }
   document.getElementById('ren').addEventListener('click',openRename);
+
+  /* ===== foto de perfil ===== */
+  function resizeSquare(file,size){
+    return new Promise(function(res,rej){
+      var url=URL.createObjectURL(file),im=new Image();
+      im.onload=function(){
+        URL.revokeObjectURL(url);
+        var w=im.naturalWidth,h=im.naturalHeight,m=Math.min(w,h),c=document.createElement('canvas');c.width=c.height=size;
+        var x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle='#000';x.fillRect(0,0,size,size);
+        x.drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,size,size);
+        c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.86);
+      };
+      im.onerror=function(){URL.revokeObjectURL(url);rej()};
+      im.src=url;
+    });
+  }
+  function cleanOldPhotos(uid,keep){
+    sb.storage.from('avatars').list(uid).then(function(r){
+      if(r.error||!r.data)return;
+      var old=r.data.map(function(o){return uid+'/'+o.name}).filter(function(n){return n!==keep});
+      if(old.length)sb.storage.from('avatars').remove(old);
+    });
+  }
+  function onPhoto(e){
+    var f=e.target.files&&e.target.files[0];e.target.value='';
+    if(!f||!sb||!session)return;
+    var note=document.getElementById('rnote');
+    if(!/^image\//.test(f.type)||f.size>20*1024*1024){note.textContent='Escolha uma imagem de até 20 MB';return}
+    note.textContent='Enviando foto...';
+    var uid=session.user.id,path=uid+'/'+Date.now()+'.jpg';
+    resizeSquare(f,320).then(function(blob){
+      return sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',cacheControl:'31536000'}).then(function(r){
+        if(r.error)throw r.error;
+        var url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+        return sb.auth.updateUser({data:{ofensiva_avatar:url}}).then(function(u){
+          if(u.error)throw u.error;
+          if(u.data&&u.data.user)session.user=u.data.user;
+          renderAcct();note.textContent='';toast('Foto atualizada');
+          syncProfile();cleanOldPhotos(uid,path);
+        });
+      });
+    }).catch(function(){note.textContent='Não foi possível enviar a foto. Tente de novo.'});
+  }
+  function pickPhoto(){if(session)document.getElementById('picf').click()}
+  document.getElementById('pic').addEventListener('click',pickPhoto);
+  document.getElementById('av').addEventListener('click',function(){if(this.classList.contains('edit'))pickPhoto()});
+  document.getElementById('picf').addEventListener('change',onPhoto);
   document.getElementById('rsv').addEventListener('click',saveRename);
   document.getElementById('rcx').addEventListener('click',function(){closeRename();renderAcct()});
   document.getElementById('rin').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();saveRename()}else if(e.key==='Escape'){closeRename();renderAcct()}});
@@ -1039,7 +1089,7 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
   try{myCode=localStorage.getItem('ofensiva:code')||''}catch(e){}
   var fr=document.getElementById('friends'),fcode=document.getElementById('fcode'),fmsg=document.getElementById('fmsg'),fbody=document.getElementById('fbody'),fbox=document.getElementById('fbox'),fadd=document.getElementById('fadd');
   var ICO_OK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',ICO_X='<span class="ico ico-x" aria-hidden="true"></span>';
-  function avatarOf(){var md=(session&&session.user&&session.user.user_metadata)||{},p=md.avatar_url||md.picture||'';return /^https:\/\//.test(p)?p:null}
+  function avatarOf(){var md=(session&&session.user&&session.user.user_metadata)||{},p=md.ofensiva_avatar||md.avatar_url||md.picture||'';return /^https:\/\//.test(p)?p:null}
   function unseen(key,rows){var seenIds=[];try{seenIds=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}return rows.some(function(f){return seenIds.indexOf(String(f.f_id))<0})}
   function markSeen(key,rows){try{localStorage.setItem(key,JSON.stringify(rows.map(function(f){return String(f.f_id)})))}catch(e){}}
   function setReq(rows){var on=unseen('ofensiva:seenreq',rows);['tg','face'].forEach(function(id){document.getElementById(id).classList.toggle('badge',on)})}
@@ -1189,6 +1239,7 @@ body #help .apoio{margin-top:14px;gap:12px;padding:16px}
     if(isStandalone()){instDone();return}
     if(!banOk()||banBlocked()||!inban.hidden)return;
     var st=instGet();
+    if(isIOS()&&st.shown)return;                          /* iPhone não avisa quando instala: só o 1º aviso, depois fica nas configurações */
     if(why==='load'&&!st.shown)return;                  /* o primeiro aviso é depois do 1º hábito marcado */
     if(st.next&&Date.now()<st.next)return;
     banShow();
